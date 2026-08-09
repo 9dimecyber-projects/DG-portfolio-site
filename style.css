@@ -263,7 +263,9 @@ body {
   background: var(--accent); color: #fff;
   padding: 0.15rem 0.5rem; border-radius: 999px;
 }
-.timeline__badge--soft { background: var(--line); color: var(--muted); }
+/* Darker than --muted: on the pale --line background, #5c6b7a measured 4.43:1,
+   just under the 4.5:1 WCAG AA minimum for small text. #4a5866 gives 5.91:1. */
+.timeline__badge--soft { background: var(--line); color: #4a5866; }
 .timeline__role {
   font-size: 1.1rem; color: var(--navy); letter-spacing: -0.01em;
 }
