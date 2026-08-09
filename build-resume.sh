@@ -7,4 +7,4 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 [ -x "$CHROME" ] || { echo "Chrome not found at $CHROME"; exit 1; }
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="$PWD/assets/resume.pdf" "file://$PWD/resume.html" 2>/dev/null
-echo "✓ assets/resume.pdf regenerated ($(du -h assets/resume.pdf | cut -f1))"
+echo "✓ assets/resume.pdf regenerated ($(( $(stat -f%z assets/resume.pdf) / 1024 )) KB)"
