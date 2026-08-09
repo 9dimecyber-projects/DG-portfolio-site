@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+  RESUME — print source.
+  This file exists to be printed to PDF, not browsed. Generate with:
+
+    npm run resume        (see package.json)
+
+  Keeping the resume as HTML means it stays editable and regenerable.
+  Content source: 30 - Areas/Career & Dev/Resume.md
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dominique Gowens — Resume</title>
+<style>
+  /* US Letter with sensible margins */
+  @page { size: Letter; margin: 0.55in 0.6in; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.42;
+    color: #16202b;
+  }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+
+  /* ---- header ---- */
+  .head { border-bottom: 2.5pt solid #12263f; padding-bottom: 8pt; margin-bottom: 12pt; }
+  .name { font-size: 21pt; font-weight: 700; letter-spacing: -0.4pt; color: #12263f; }
+  .title { font-size: 11pt; color: #1d4ed8; font-weight: 600; margin-top: 1pt; }
+  .contact { margin-top: 6pt; font-size: 8.6pt; color: #4a5866; }
+  .contact span + span::before { content: "  •  "; color: #9aa7b4; }
+  .contact a { color: #4a5866; text-decoration: none; }
+
+  /* ---- sections ---- */
+  h2 {
+    font-size: 8.6pt; text-transform: uppercase; letter-spacing: 1.1pt;
+    color: #12263f; border-bottom: 0.7pt solid #cfd8e3;
+    padding-bottom: 2.5pt; margin: 13pt 0 7pt;
+  }
+  .summary { color: #2c3a49; }
+
+  /* ---- roles ---- */
+  .role { margin-bottom: 9pt; page-break-inside: avoid; }
+  .role__line {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10pt;
+  }
+  .role__title { font-weight: 700; font-size: 10.2pt; color: #12263f; }
+  .role__dates { font-size: 8.4pt; color: #5c6b7a; white-space: nowrap; }
+  .role__org { font-size: 9.2pt; color: #4a5866; font-style: italic; margin-bottom: 3pt; }
+  .role ul li {
+    position: relative; padding-left: 9pt; margin-bottom: 1.8pt; color: #2c3a49;
+  }
+  .role ul li::before {
+    content: "▪"; position: absolute; left: 0; color: #1d4ed8; font-size: 7pt; top: 0.5pt;
+  }
+
+  /* ---- two-column tail ---- */
+  .cols { display: flex; gap: 22pt; }
+  .cols > div { flex: 1; }
+
+  .skill-line { margin-bottom: 4pt; }
+  .skill-line strong { color: #12263f; }
+
+  .item { margin-bottom: 5pt; }
+  .item strong { display: block; color: #12263f; }
+  .item span { color: #5c6b7a; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+  <header class="head">
+    <div class="name">Dominique Gowens</div>
+    <div class="title">Security &amp; Cloud Engineer</div>
+    <div class="contact">
+      <span>Charlotte, NC · Remote</span>
+      <span><a href="https://www.linkedin.com/in/reziliance89/">linkedin.com/in/reziliance89</a></span>
+      <span><a href="https://9dimemedia.com">9dimemedia.com</a></span>
+    </div>
+  </header>
+
+  <h2>Profile</h2>
+  <p class="summary">
+    Security &amp; Cloud Engineer with approximately 13 years in IT. Began in cloud and identity
+    engineering — Microsoft Azure, Microsoft 365, PowerShell automation and enterprise migrations —
+    and moved into security engineering across vulnerability management, incident response, cloud
+    security architecture and GRC in hybrid AWS, Microsoft 365 and on-premises environments.
+    Currently lead Security Engineer at the National Institute of Building Sciences.
+  </p>
+
+  <h2>Experience</h2>
+
+  <div class="role">
+    <div class="role__line">
+      <span class="role__title">Security Engineer (Lead)</span>
+      <span class="role__dates">Sep 2025 – Present</span>
+    </div>
+    <div class="role__org">National Institute of Building Sciences · Remote</div>
+    <ul>
+      <li>Lead enterprise security across a hybrid estate spanning AWS, Microsoft 365, on-premises systems and endpoints.</li>
+      <li>Own vulnerability management and remediation across cloud, on-premises and endpoint environments.</li>
+      <li>Build and exercise incident response and disaster recovery plans, including live drills.</li>
+      <li>Architect cloud security in Entra ID, Exchange Online, SharePoint and Teams — DLP, conditional access, MFA and policy enforcement.</li>
+      <li>Deliver GRC and federal compliance controls: retention, encryption, IAM and audit logging.</li>
+      <li>Operate Microsoft Defender and Sentinel for detection, monitoring and response automation.</li>
+      <li>Harden networks and manage IDS/IPS; run endpoint protection, patch management and security awareness.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role__line">
+      <span class="role__title">Cloud Engineer</span>
+      <span class="role__dates">Mar 2024 – Sep 2025</span>
+    </div>
+    <div class="role__org">Michael Baker International · Remote</div>
+    <ul>
+      <li>Delivered Azure cloud solutions including virtual desktop infrastructure.</li>
+      <li>Administered Microsoft 365 — Exchange Online, SharePoint and Teams.</li>
+      <li>Led on-premises to Azure and Microsoft 365 migrations.</li>
+      <li>Managed backup and recovery; automated operations with PowerShell and VBScript.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role__line">
+      <span class="role__title">Systems Engineer, Cloud Applications</span>
+      <span class="role__dates">May 2017 – Mar 2024</span>
+    </div>
+    <div class="role__org">Hendrick Automotive Group · Charlotte, NC</div>
+    <ul>
+      <li>Led the migration of <strong>10,000+ employees</strong> to Microsoft 365 — Exchange Online, Teams, SharePoint and OneDrive.</li>
+      <li>Implemented security and compliance policy across the Microsoft 365 estate.</li>
+      <li>Automated administration with PowerShell.</li>
+      <li>Managed the enterprise Slack workspace with Okta and Webex integration.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role__line">
+      <span class="role__title">Systems Administrator</span>
+      <span class="role__dates">May 2015 – May 2017</span>
+    </div>
+    <div class="role__org">Hendrick Automotive Group · Charlotte, NC</div>
+    <ul>
+      <li>Administered on-premises Exchange for 10,000+ users.</li>
+      <li>Managed Active Directory, DNS and DHCP; ran backup and disaster recovery.</li>
+      <li>Performed system audits and remediation.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role__line">
+      <span class="role__title">Systems Analyst</span>
+      <span class="role__dates">Feb 2013 – May 2015</span>
+    </div>
+    <div class="role__org">Hendrick Automotive Group · Charlotte, NC</div>
+    <ul>
+      <li>Translated business requirements into technical specifications.</li>
+      <li>Ran feasibility and cost-benefit analysis; produced technical documentation.</li>
+      <li>Handled testing, debugging and end-user support.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role__line">
+      <span class="role__title">Research &amp; Development / Technical Support</span>
+      <span class="role__dates">Sep 2011 – May 2012</span>
+    </div>
+    <div class="role__org">Vital Media · Charlotte, NC</div>
+    <ul>
+      <li>Provided data centre operations and remote-hands support for Peak 10 customers.</li>
+      <li>Performed break-fix on Windows servers and network hardware; maintained backup generators.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skill-line"><strong>Security:</strong> Vulnerability management · Incident response &amp; DR · Microsoft Sentinel (SIEM) · Microsoft Defender · GRC &amp; compliance · DLP · Conditional access &amp; MFA · IDS/IPS · Network &amp; server hardening</div>
+  <div class="skill-line"><strong>Cloud &amp; identity:</strong> Microsoft Azure · Microsoft 365 · Entra ID · AWS · Azure VDI · Cloud migration &amp; modernisation · Exchange Online · SharePoint · Teams</div>
+  <div class="skill-line"><strong>Automation &amp; platform:</strong> PowerShell · VBScript · Active Directory · DNS &amp; DHCP · Backup &amp; recovery · Technical documentation</div>
+
+  <div class="cols">
+    <div>
+      <h2>Certifications</h2>
+      <div class="item">
+        <strong>Microsoft Certified: Azure Fundamentals (AZ-900)</strong>
+        <span>Issued February 2025</span>
+      </div>
+      <div class="item">
+        <strong>AWS Certification</strong>
+        <span>In progress</span>
+      </div>
+      <div class="item">
+        <strong>CompTIA Security+ (SY0-701)</strong>
+        <span>In progress</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Education</h2>
+      <div class="item">
+        <strong>B.S. Information Technology — Security</strong>
+        <span>Colorado Technical University</span>
+      </div>
+      <div class="item">
+        <strong>A.A. Computer Information Systems</strong>
+        <span>Central Piedmont Community College · Charlotte, NC</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -319,12 +319,15 @@
     <div class="container site-footer__inner">
       <p class="site-footer__name">Dominique Gowens</p>
 
-      <!-- TODO: real profile URLs needed -->
+      <!--
+        rel="me"        marks these as "this is also me" — used by identity verification
+        rel="noopener"  security: stops the opened page getting a handle on this one
+        target="_blank" opens in a new tab so the site isn't lost
+      -->
       <ul class="social">
-        <li><a href="#" rel="me noopener">LinkedIn</a></li>
-        <li><a href="#" rel="me noopener">YouTube</a></li>
-        <li><a href="#" rel="me noopener">Podcast</a></li>
-        <li><a href="#" rel="me noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/reziliance89/" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@9dimemedia" rel="me noopener" target="_blank">YouTube</a></li>
+        <!-- GitHub link goes here once the account exists -->
       </ul>
 
       <p class="site-footer__copy">&copy; <span id="year">2026</span> Dominique Gowens</p>
