@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!--
+  DOMINIQUE GOWENS — PORTFOLIO SITE
+  Plain HTML5. No framework, no build step. Open this file in a browser and it works.
+
+  <!DOCTYPE html>  tells the browser "use modern standards"
+  lang="en"        tells screen readers and Google what language this is
+-->
+<html lang="en">
+<head>
+  <!-- charset must be first: it tells the browser how to read the bytes in this file -->
+  <meta charset="UTF-8">
+  <!-- viewport: without this line, phones pretend to be desktops and zoom out. Required for responsive design -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dominique Gowens — Security &amp; Cloud Engineer</title>
+  <meta name="description" content="Security and Cloud Engineer with 13 years in IT. Vulnerability management, incident response, cloud security architecture, and GRC across hybrid AWS, Microsoft 365 and on-premises environments.">
+
+  <!-- Open Graph: controls the preview card when the link is shared on LinkedIn, Slack, iMessage -->
+  <meta property="og:title" content="Dominique Gowens — Security &amp; Cloud Engineer">
+  <meta property="og:description" content="13 years securing hybrid cloud environments. Lead Security Engineer at NIBS.">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Accessibility: lets keyboard and screen-reader users jump past the nav -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="nav__brand">Dominique&nbsp;Gowens</a>
+
+      <!-- aria-expanded is read aloud by screen readers; JS keeps it in sync -->
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">Charlotte, NC &middot; Remote</p>
+        <h1 class="hero__title">Dominique Gowens</h1>
+        <p class="hero__subtitle">Security &amp; Cloud Engineer</p>
+
+        <p class="hero__lede">
+          Thirteen years building and securing enterprise environments. Currently leading
+          security engineering at the National Institute of Building Sciences &mdash;
+          vulnerability management, incident response, and cloud security architecture
+          across hybrid AWS, Microsoft&nbsp;365 and on&#8209;premises estates.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Get in touch</a>
+          <!-- TODO: resume.pdf to be generated from the vault's Resume.md -->
+          <a class="btn btn--ghost" href="assets/resume.pdf" download>Download resume</a>
+        </div>
+
+        <ul class="hero__stats">
+          <li><strong>13</strong><span>years in IT</span></li>
+          <li><strong>10,000+</strong><span>users migrated to M365</span></li>
+          <li><strong>Hybrid</strong><span>AWS &middot; M365 &middot; on&#8209;prem</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title">About</h2>
+        <div class="prose">
+          <p>
+            I started in cloud and identity engineering &mdash; Microsoft Azure, Microsoft&nbsp;365,
+            PowerShell automation, and large enterprise migrations &mdash; and moved into security
+            engineering, where I work across vulnerability management, incident response,
+            cloud security architecture, and governance, risk and compliance.
+          </p>
+          <p>
+            Most of my work lives in hybrid environments, where cloud and on&#8209;premises systems
+            have to be secured as one estate rather than two. That means the practical end of
+            security: conditional access and MFA that people will actually tolerate, patch and
+            vulnerability programmes that close real gaps, detection and response that produces
+            signal instead of noise, and audit evidence that stands up when someone asks for it.
+          </p>
+          <p>
+            Outside the day job I build &mdash; homelab infrastructure, automation, and lately
+            web applications under the 9Dime name. I also make content about technology,
+            and I'm working toward AWS and Security+ certification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <h2 class="section__title">Experience</h2>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__dates">Sep 2025 &ndash; Present</span>
+              <span class="timeline__badge">Current</span>
+            </div>
+            <h3 class="timeline__role">Security Engineer <span class="timeline__lead">(Lead)</span></h3>
+            <p class="timeline__org">National Institute of Building Sciences &middot; Remote</p>
+            <ul class="timeline__points">
+              <li>Enterprise security across a hybrid estate &mdash; AWS, Microsoft&nbsp;365, on&#8209;premises and endpoints.</li>
+              <li>Vulnerability management and remediation across cloud, on&#8209;prem and endpoint.</li>
+              <li>Incident response and disaster recovery &mdash; plans, runbooks and live drills.</li>
+              <li>Cloud security architecture in Entra&nbsp;ID, Exchange Online, SharePoint and Teams: DLP, conditional access, MFA and policy enforcement.</li>
+              <li>GRC and federal compliance &mdash; retention, encryption, IAM and audit logging.</li>
+              <li>Detection and automation with Microsoft Defender and Sentinel; network hardening and IDS/IPS.</li>
+            </ul>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__dates">Mar 2024 &ndash; Sep 2025</span>
+            </div>
+            <h3 class="timeline__role">Cloud Engineer</h3>
+            <p class="timeline__org">Michael Baker International &middot; Remote</p>
+            <ul class="timeline__points">
+              <li>Azure cloud solutions including virtual desktop infrastructure.</li>
+              <li>Microsoft&nbsp;365 administration &mdash; Exchange Online, SharePoint, Teams.</li>
+              <li>Led on&#8209;premises to Azure and Microsoft&nbsp;365 migrations.</li>
+              <li>Backup and recovery; PowerShell and VBScript automation; performance and security optimisation.</li>
+            </ul>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__dates">Feb 2013 &ndash; Mar 2024</span>
+              <span class="timeline__badge timeline__badge--soft">11 years</span>
+            </div>
+            <h3 class="timeline__role">Systems Engineer &rarr; Systems Administrator &rarr; Systems Analyst</h3>
+            <p class="timeline__org">Hendrick Automotive Group &middot; Charlotte, NC</p>
+            <ul class="timeline__points">
+              <li>Led the migration of <strong>10,000+ employees</strong> to Microsoft&nbsp;365 &mdash; Exchange Online, Teams, SharePoint and OneDrive.</li>
+              <li>Ran on&#8209;premises Exchange, Active Directory, DNS and DHCP at the same scale.</li>
+              <li>Security and compliance policy; backup and disaster recovery; system audits.</li>
+              <li>PowerShell automation; managed the Slack workspace with Okta and Webex integration.</li>
+              <li>Earlier: requirements analysis, technical specification, feasibility and cost&#8209;benefit work.</li>
+            </ul>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__meta">
+              <span class="timeline__dates">2011 &ndash; 2012</span>
+            </div>
+            <h3 class="timeline__role">Research &amp; Development / Technical Support</h3>
+            <p class="timeline__org">Vital Media &middot; Charlotte, NC</p>
+            <ul class="timeline__points">
+              <li>Data centre operations and remote&#8209;hands support for Peak&nbsp;10 customers.</li>
+              <li>Break&#8209;fix on Windows servers and network hardware; backup generator upkeep.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title">Skills</h2>
+
+        <div class="skills">
+          <article class="skills__group">
+            <h3>Security</h3>
+            <ul class="tags">
+              <li>Vulnerability management</li>
+              <li>Incident response &amp; DR</li>
+              <li>Microsoft Sentinel (SIEM)</li>
+              <li>Microsoft Defender</li>
+              <li>GRC &amp; compliance</li>
+              <li>DLP</li>
+              <li>Conditional access &amp; MFA</li>
+              <li>IDS/IPS</li>
+              <li>Network &amp; server hardening</li>
+            </ul>
+          </article>
+
+          <article class="skills__group">
+            <h3>Cloud &amp; identity</h3>
+            <ul class="tags">
+              <li>Microsoft Azure</li>
+              <li>Microsoft 365</li>
+              <li>Entra ID</li>
+              <li>AWS</li>
+              <li>Azure VDI</li>
+              <li>Cloud migration</li>
+              <li>Exchange Online</li>
+              <li>SharePoint &amp; Teams</li>
+            </ul>
+          </article>
+
+          <article class="skills__group">
+            <h3>Automation &amp; platform</h3>
+            <ul class="tags">
+              <li>PowerShell</li>
+              <li>VBScript</li>
+              <li>Active Directory</li>
+              <li>DNS &amp; DHCP</li>
+              <li>Backup &amp; recovery</li>
+              <li>Technical documentation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section section--alt" id="certifications">
+      <div class="container">
+        <h2 class="section__title">Certifications &amp; education</h2>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card__status card__status--done">Certified</span>
+            <h3 class="card__title">Microsoft Certified: Azure Fundamentals</h3>
+            <p class="card__meta">AZ&#8209;900 &middot; Issued February 2025</p>
+          </article>
+
+          <article class="card">
+            <span class="card__status card__status--wip">In progress</span>
+            <h3 class="card__title">AWS Certification</h3>
+            <p class="card__meta">Currently studying</p>
+          </article>
+
+          <article class="card">
+            <span class="card__status card__status--wip">In progress</span>
+            <h3 class="card__title">CompTIA Security+</h3>
+            <p class="card__meta">SY0&#8209;701 &middot; Currently studying</p>
+          </article>
+        </div>
+
+        <div class="education">
+          <h3 class="education__title">Education</h3>
+          <ul class="education__list">
+            <li>
+              <strong>B.S. Information Technology &mdash; Security</strong>
+              <span>Colorado Technical University</span>
+            </li>
+            <li>
+              <strong>A.A. Computer Information Systems</strong>
+              <span>Central Piedmont Community College &middot; Charlotte, NC</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container container--narrow">
+        <h2 class="section__title">Get in touch</h2>
+        <p class="section__lede">
+          Open to conversations about security engineering, cloud architecture, and
+          interesting problems. I read everything that comes through here.
+        </p>
+
+        <!--
+          The form posts to a third-party form service. A static site has no server,
+          so it cannot send email by itself.
+          TODO: replace FORM_ENDPOINT with the real Formspree URL before deploy.
+        -->
+        <form class="form" action="FORM_ENDPOINT" method="POST" novalidate>
+          <div class="form__row">
+            <label class="form__field">
+              <span>Name</span>
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label class="form__field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+          </div>
+
+          <label class="form__field">
+            <span>Message</span>
+            <textarea name="message" rows="6" required></textarea>
+          </label>
+
+          <!--
+            Honeypot: a field real people never see and never fill in.
+            Bots fill every field they find, so anything arriving with this
+            populated is spam and gets dropped. Free, invisible, effective.
+          -->
+          <div class="form__honeypot" aria-hidden="true">
+            <label>Leave this field empty
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Send message</button>
+          <p class="form__note" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__name">Dominique Gowens</p>
+
+      <!-- TODO: real profile URLs needed -->
+      <ul class="social">
+        <li><a href="#" rel="me noopener">LinkedIn</a></li>
+        <li><a href="#" rel="me noopener">YouTube</a></li>
+        <li><a href="#" rel="me noopener">Podcast</a></li>
+        <li><a href="#" rel="me noopener">GitHub</a></li>
+      </ul>
+
+      <p class="site-footer__copy">&copy; <span id="year">2026</span> Dominique Gowens</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

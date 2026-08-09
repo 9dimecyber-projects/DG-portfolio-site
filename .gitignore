@@ -1,0 +1,19 @@
+# macOS / exFAT metadata litter
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor
+.vscode/
+.idea/
+
+# Secrets — never commit
+.env
+.env.local
+*.key
+*.pem
+
+# Dependencies / build output (none yet, but set the habit)
+node_modules/
+dist/

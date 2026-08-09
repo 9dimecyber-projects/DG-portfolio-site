@@ -1,0 +1,434 @@
+/* ============================================================
+   DOMINIQUE GOWENS — PORTFOLIO SITE
+   Mobile-first: the plain rules are the PHONE layout.
+   @media (min-width: …) blocks ADD complexity for bigger screens.
+   Written this way round because it is far easier than undoing
+   a desktop layout on a small screen.
+   ============================================================ */
+
+/* ---------- 1. DESIGN TOKENS ----------
+   CSS custom properties = variables. Defined once here, used everywhere.
+   Change the accent in one place and the whole site follows. */
+:root {
+  --navy:      #12263f;
+  --navy-dark: #0b1a2d;
+  --ink:       #16202b;
+  --muted:     #5c6b7a;
+  --line:      #e2e8ef;
+  --bg:        #ffffff;
+  --bg-soft:   #f6f9fc;
+  --accent:    #1d4ed8;
+  --accent-ink:#ffffff;
+
+  --radius:    10px;
+  --maxw:      1080px;
+  --maxw-narrow: 680px;
+
+  /* System font stack: uses whatever the visitor's OS already has.
+     Zero download, instant render, no third-party request. */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- 2. RESET ----------
+   Browsers ship their own default margins. Clearing them means
+   the layout you see is the layout you wrote. */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Respect users who have asked their OS to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+.container--narrow { max-width: var(--maxw-narrow); }
+
+.section { padding-block: 3.5rem; }
+.section--alt { background: var(--bg-soft); border-block: 1px solid var(--line); }
+
+.section__title {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.75rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+.section__title::after {          /* the small accent rule under each heading */
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 42px; height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.section__lede { color: var(--muted); margin-bottom: 1.75rem; }
+
+/* ---------- 4. ACCESSIBILITY ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- 5. HEADER / NAV ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  flex-wrap: wrap;
+}
+.nav__brand {
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+/* Hamburger — visible on phones only */
+.nav__toggle {
+  display: grid; gap: 5px;
+  background: none; border: 0; cursor: pointer;
+  padding: 0.5rem;
+}
+.nav__toggle span {
+  display: block; width: 24px; height: 2px;
+  background: var(--ink); border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav__menu {
+  display: none;                 /* hidden on phones until toggled */
+  width: 100%;
+  padding-block: 0.75rem 1rem;
+  gap: 0.25rem;
+  flex-direction: column;
+}
+.nav__menu.is-open { display: flex; }
+
+.nav__menu a {
+  display: block;
+  padding: 0.6rem 0.25rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.15s;
+}
+.nav__menu a:hover { color: var(--accent); }
+.nav__cta {
+  color: var(--navy) !important;
+  font-weight: 600;
+}
+
+/* ---------- 6. HERO ---------- */
+.hero {
+  padding-block: 3.5rem 3rem;
+  background:
+    radial-gradient(900px 380px at 15% -10%, #eaf1fb 0%, transparent 60%),
+    var(--bg);
+}
+.hero__eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.hero__title {
+  font-size: clamp(2.1rem, 8vw, 3.4rem);   /* clamp = fluid type, no breakpoints needed */
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.hero__subtitle {
+  font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+.hero__lede {
+  margin-top: 1.25rem;
+  max-width: 60ch;                          /* ~60 characters is the readable line length */
+  color: var(--muted);
+  font-size: 1.03rem;
+}
+.hero__actions {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.hero__stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.hero__stats strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.hero__stats span { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- 7. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.08s, border-color 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--navy); color: #fff; }
+.btn--primary:hover { background: var(--navy-dark); }
+.btn--ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+.btn--ghost:hover { border-color: var(--navy); }
+.btn--full { width: 100%; }
+
+/* ---------- 8. TIMELINE (experience) ---------- */
+.timeline { display: grid; gap: 2rem; }
+.timeline__item {
+  position: relative;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--line);
+}
+.timeline__item::before {         /* the dot on the line */
+  content: "";
+  position: absolute;
+  left: -7px; top: 0.55rem;
+  width: 12px; height: 12px;
+  background: #fff;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+}
+.timeline__meta {
+  display: flex; align-items: center; gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+.timeline__dates {
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.timeline__badge {
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--accent); color: #fff;
+  padding: 0.15rem 0.5rem; border-radius: 999px;
+}
+.timeline__badge--soft { background: var(--line); color: var(--muted); }
+.timeline__role {
+  font-size: 1.1rem; color: var(--navy); letter-spacing: -0.01em;
+}
+.timeline__lead { color: var(--muted); font-weight: 500; }
+.timeline__org { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.7rem; }
+.timeline__points { display: grid; gap: 0.45rem; }
+.timeline__points li {
+  position: relative; padding-left: 1.1rem;
+  font-size: 0.95rem; color: #2c3a49;
+}
+.timeline__points li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.62em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- 9. SKILLS ---------- */
+.skills { display: grid; gap: 1.75rem; }
+.skills__group h3 {
+  font-size: 0.82rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.87rem;
+  color: #2c3a49;
+}
+
+/* ---------- 10. CARDS (certifications) ---------- */
+.cards { display: grid; gap: 1rem; }
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.card__status {
+  display: inline-block;
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 0.18rem 0.55rem; border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+.card__status--done { background: #dcfce7; color: #14532d; }
+.card__status--wip  { background: #fef3c7; color: #78350f; }
+.card__title { font-size: 1rem; color: var(--navy); }
+.card__meta { font-size: 0.87rem; color: var(--muted); margin-top: 0.2rem; }
+
+.education { margin-top: 2.25rem; }
+.education__title {
+  font-size: 0.82rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.8rem;
+}
+.education__list { display: grid; gap: 0.9rem; }
+.education__list strong { display: block; color: var(--navy); font-size: 0.98rem; }
+.education__list span { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- 11. PROSE ---------- */
+.prose { max-width: 68ch; display: grid; gap: 1rem; }
+.prose p { color: #2c3a49; }
+
+/* ---------- 12. FORM ---------- */
+.form { display: grid; gap: 1rem; }
+.form__row { display: grid; gap: 1rem; }
+.form__field { display: grid; gap: 0.35rem; }
+.form__field span {
+  font-size: 0.85rem; font-weight: 600; color: var(--navy);
+}
+.form input, .form textarea {
+  font: inherit;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+.form input:focus, .form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+}
+.form textarea { resize: vertical; }
+
+/* Honeypot: pushed far off-screen rather than display:none,
+   because some bots skip hidden fields but not off-screen ones. */
+.form__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+.form__note { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; }
+.form__note[data-state="error"] { color: #b91c1c; }
+.form__note[data-state="ok"]    { color: #15803d; }
+
+/* ---------- 13. FOOTER ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding-block: 2rem;
+  margin-top: 1rem;
+}
+.site-footer__inner { display: grid; gap: 1rem; }
+.site-footer__name { color: #fff; font-weight: 700; }
+.social { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+.social a {
+  color: #cbd5e1; text-decoration: none; font-size: 0.92rem;
+  border-bottom: 1px solid transparent; transition: color 0.15s, border-color 0.15s;
+}
+.social a:hover { color: #fff; border-bottom-color: #fff; }
+.site-footer__copy { font-size: 0.85rem; color: #94a3b8; }
+
+/* ============================================================
+   14. WIDER SCREENS
+   Everything above is the phone. These blocks add layout as
+   the viewport grows.
+   ============================================================ */
+
+@media (min-width: 640px) {
+  .hero__stats { grid-template-columns: repeat(3, 1fr); }
+  .form__row   { grid-template-columns: 1fr 1fr; }
+  .cards       { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .section     { padding-block: 4.5rem; }
+}
+
+@media (min-width: 860px) {
+  .nav__toggle { display: none; }        /* no hamburger on desktop */
+  .nav__menu {
+    display: flex !important;            /* always visible, laid out in a row */
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 1.75rem;
+    padding-block: 0;
+  }
+  .nav__cta {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.45rem 0.95rem !important;
+  }
+
+  .hero { padding-block: 5.5rem 4.5rem; }
+  .skills { grid-template-columns: repeat(3, 1fr); gap: 2.25rem; }
+  .timeline__item { padding-left: 1.75rem; }
+  .section__title { font-size: 1.75rem; }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .site-footer__copy { grid-column: 1 / -1; }
+}
+
+/* ---------- 15. PRINT ----------
+   Someone will print this or save it as PDF. Make it not look broken. */
+@media print {
+  .site-header, .nav, .hero__actions, .form, .skip-link { display: none; }
+  body { color: #000; }
+  .section--alt { background: none; }
+  a { text-decoration: none; color: #000; }
+}
