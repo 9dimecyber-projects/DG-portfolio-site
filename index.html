@@ -274,11 +274,17 @@
         </p>
 
         <!--
-          The form posts to a third-party form service. A static site has no server,
-          so it cannot send email by itself.
-          TODO: replace FORM_ENDPOINT with the real Formspree URL before deploy.
+          Posts to Formspree. A static site has no server of its own, so it cannot
+          send email — Formspree receives the submission and forwards it on.
+
+          This URL is NOT a secret. It's a public endpoint, safe to commit, which is
+          why there's no .env involved. Anyone can see it; that's by design, and it's
+          why spam protection matters instead.
+
+          method="POST"  sends the data in the request body, not the URL
+          novalidate     turns off the browser's own popups so script.js handles it
         -->
-        <form class="form" action="FORM_ENDPOINT" method="POST" novalidate>
+        <form class="form" action="https://formspree.io/f/mwlelvak" method="POST" novalidate>
           <div class="form__row">
             <label class="form__field">
               <span>Name</span>
