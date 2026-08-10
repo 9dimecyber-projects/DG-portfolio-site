@@ -368,6 +368,42 @@
           </div>
 
           <div class="project__block">
+            <h3>Guarding the data itself</h3>
+            <p>
+              This vault holds medical appointments, financial obligations and family
+              records. Convenience is worth nothing if the store underneath it isn't
+              trustworthy, so a few constraints are fixed rather than left to good habits.
+              The behavioural rules above &mdash; no credentials in notes, TBD instead of a
+              guess, no structural change without approval &mdash; exist for this reason.
+              Three more sit around them:
+            </p>
+            <ul class="checklist">
+              <li>
+                <strong>Nothing personal ships.</strong> The published starter kit is
+                deliberately empty. It carries the structure, the specification and the
+                templates &mdash; no real content, and no sample data lifted from an actual
+                life and lightly disguised.
+              </li>
+              <li>
+                <strong>It deliberately does not live in consumer file sync.</strong>
+                iCloud Drive, Dropbox and OneDrive reconcile file by file with no awareness
+                of an application holding a file open. Point them at a vault that two
+                programs are writing to and you eventually get conflicted copies, or a
+                truncated note that no longer says what it said yesterday. A plain local
+                folder, synced by something built for the job, avoids the entire class of
+                problem.
+              </li>
+              <li>
+                <strong>The audit trail is a safety property, not just a convenience.</strong>
+                An autonomous agent with write access to your records should be
+                <em>verifiable</em> rather than merely trusted. Every change is one line in a
+                log I can read, which is what makes it possible to hand over the filing
+                without handing over the oversight.
+              </li>
+            </ul>
+          </div>
+
+          <div class="project__block">
             <h3>Measured results</h3>
             <div class="metrics">
               <div class="metric"><strong>533</strong><span>notes across 138 folders</span></div>
