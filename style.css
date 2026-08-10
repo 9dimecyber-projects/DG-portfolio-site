@@ -224,6 +224,27 @@ body {
 }
 .hero__stats span { color: var(--muted); font-size: 0.9rem; }
 
+
+/* Hero is now two columns on desktop: text + portrait.
+   On phones the photo moves ABOVE the text (order:-1) and shrinks —
+   a face up top reads warmer than one buried below the fold. */
+.hero__inner { display: grid; gap: 1.75rem; }
+.hero__text  { min-width: 0; }
+.hero__photo {
+  order: -1;
+  margin: 0;
+  max-width: 168px;
+}
+.hero__photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  /* thin red rim + depth, so the photo's grey background doesn't float on black */
+  box-shadow: 0 0 0 1px rgba(255, 0, 0, 0.18),
+              0 18px 44px rgba(0, 0, 0, 0.65);
+}
+
 /* ---------- 7. BUTTONS ---------- */
 .btn {
   display: inline-block;
@@ -422,6 +443,7 @@ body {
   .cards       { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .section     { padding-block: 4.5rem; }
   .nav__brand img { height: 34px; }
+  .hero__photo { max-width: 200px; }
 }
 
 @media (min-width: 860px) {
@@ -443,6 +465,12 @@ body {
   .nav__cta:hover { background: rgba(255,0,0,0.1); }
 
   .hero { padding-block: 5.5rem 4.5rem; }
+  .hero__inner {
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .hero__photo { order: 0; max-width: 300px; }
   .skills { grid-template-columns: repeat(3, 1fr); gap: 2.25rem; }
   .timeline__item { padding-left: 1.75rem; }
   .section__title { font-size: 1.75rem; }
@@ -463,4 +491,95 @@ body {
   .hero__subtitle, .hero__eyebrow, .hero__stats strong,
   .skills__group h3, .education__title { color: #c00; }
   a { text-decoration: none; color: #000; }
+}
+
+
+/* ============================================================
+   16. PROJECTS PAGE
+   ============================================================ */
+
+.page-intro { color: var(--muted); max-width: 62ch; margin-bottom: 2.5rem; }
+.page-intro--foot { margin-top: 2rem; }
+.page-intro a { color: var(--accent); }
+
+.project {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.project__head { margin-bottom: 1.25rem; }
+.project__title {
+  font-size: 1.35rem; color: #fff; letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+.project__tagline { color: var(--muted); font-size: 0.98rem; }
+
+.project__badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.7rem; }
+.badge {
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+}
+.badge--live { background: var(--accent); color: var(--on-accent); }
+.badge--year { background: transparent; color: var(--accent-soft); border: 1px solid var(--accent-dim); }
+
+.project__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+/* key/value strip: role, stack, timeline */
+.project__facts {
+  display: grid; gap: 0.9rem;
+  padding: 1.1rem 0;
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+.project__facts dt {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.2rem;
+}
+.project__facts dd { margin: 0; color: #d6d6d6; font-size: 0.93rem; }
+
+.project__block { margin-top: 1.6rem; }
+.project__block h3 {
+  font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 0.7rem;
+}
+.project__block p { color: #d6d6d6; margin-bottom: 0.7rem; max-width: 68ch; }
+.project__block p:last-child { margin-bottom: 0; }
+
+.checklist { display: grid; gap: 0.5rem; }
+.checklist li {
+  position: relative; padding-left: 1.4rem;
+  color: #d6d6d6; font-size: 0.94rem; max-width: 68ch;
+}
+.checklist li::before {
+  content: "▸"; position: absolute; left: 0; top: -0.05em;
+  color: var(--accent); font-size: 0.95rem;
+}
+.checklist strong { color: #fff; }
+
+/* measured results */
+.metrics { display: grid; gap: 0.75rem; margin-top: 0.3rem; }
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+.metric strong {
+  display: block; font-size: 1.25rem; color: var(--accent);
+  letter-spacing: -0.01em; line-height: 1.2;
+}
+.metric span { font-size: 0.84rem; color: var(--muted); }
+
+@media (min-width: 640px) {
+  .project { padding: 2rem; }
+  .project__facts { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 860px) {
+  .metrics { grid-template-columns: repeat(4, 1fr); }
+  .project__title { font-size: 1.6rem; }
 }

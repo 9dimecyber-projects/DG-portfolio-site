@@ -64,6 +64,7 @@
 
       <ul class="nav__menu" id="nav-menu">
         <li><a href="#about">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li>
@@ -76,7 +77,9 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <div class="container hero__inner">
+      <div class="container">
+       <div class="hero__inner">
+        <div class="hero__text">
         <p class="hero__eyebrow">Charlotte, NC &middot; Remote</p>
         <h1 class="hero__title">Dominique Gowens</h1>
         <p class="hero__subtitle">Security &amp; Cloud Engineer</p>
@@ -93,6 +96,19 @@
           <!-- Generated from resume.html by ./build-resume.sh -->
           <a class="btn btn--ghost" href="assets/resume.pdf" download>Download resume</a>
         </div>
+        </div><!-- /.hero__text -->
+
+        <!--
+          width/height reserve the correct space before the image downloads,
+          so the page doesn't jump as it loads.
+          Metadata was stripped from this JPEG before committing.
+        -->
+        <figure class="hero__photo">
+          <img src="assets/dominique.jpg" alt="Dominique Gowens"
+               width="600" height="900"
+               fetchpriority="high" decoding="async">
+        </figure>
+       </div><!-- /.hero__inner -->
 
         <ul class="hero__stats">
           <li><strong>13</strong><span>years in IT</span></li>
@@ -129,8 +145,32 @@
       </div>
     </section>
 
+
+    <!-- ============ PROJECTS (teaser) ============ -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <h2 class="section__title">Projects</h2>
+        <article class="project">
+          <div class="project__badges">
+            <span class="badge badge--live">Live</span>
+            <span class="badge badge--year">2026</span>
+          </div>
+          <h3 class="project__title">Portfolio Site</h3>
+          <p class="project__tagline">
+            This site &mdash; built from scratch with no framework and no production
+            dependencies, hardened against the OWASP Top 10, and scoring 100 across every
+            Lighthouse category.
+          </p>
+          <div class="project__links">
+            <a class="btn btn--primary" href="projects.html">Read the case study</a>
+            <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/DG-portfolio-site" rel="noopener" target="_blank">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ EXPERIENCE ============ -->
-    <section class="section section--alt" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <h2 class="section__title">Experience</h2>
 
@@ -198,7 +238,7 @@
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills">
+    <section class="section section--alt" id="skills">
       <div class="container">
         <h2 class="section__title">Skills</h2>
 
@@ -248,7 +288,7 @@
     </section>
 
     <!-- ============ CERTIFICATIONS ============ -->
-    <section class="section section--alt" id="certifications">
+    <section class="section" id="certifications">
       <div class="container">
         <h2 class="section__title">Certifications &amp; education</h2>
 
@@ -289,7 +329,7 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section" id="contact">
+    <section class="section section--alt" id="contact">
       <div class="container container--narrow">
         <h2 class="section__title">Get in touch</h2>
         <p class="section__lede">
@@ -357,7 +397,7 @@
       <ul class="social">
         <li><a href="https://www.linkedin.com/in/reziliance89/" rel="me noopener" target="_blank">LinkedIn</a></li>
         <li><a href="https://www.youtube.com/@9dimemedia" rel="me noopener" target="_blank">YouTube</a></li>
-        <!-- GitHub link goes here once the account exists -->
+        <li><a href="https://github.com/9dimecyber-projects" rel="me noopener" target="_blank">GitHub</a></li>
       </ul>
 
       <p class="site-footer__copy">&copy; <span id="year">2026</span> Dominique Gowens</p>

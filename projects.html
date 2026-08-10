@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+
+  <title>Projects — Dominique Gowens</title>
+  <meta name="description" content="Engineering case studies. How each project was scoped, built, secured and deployed — with measured results.">
+
+  <link rel="canonical" href="https://portfolio.9dimemedia.com/projects.html">
+  <meta property="og:title" content="Projects — Dominique Gowens">
+  <meta property="og:description" content="Engineering case studies: how each project was scoped, built, secured and deployed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio.9dimemedia.com/projects.html">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="index.html" class="nav__brand" aria-label="Home">
+        <img src="assets/logo.png" alt="9Dime Media" width="748" height="153">
+      </a>
+
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="index.html#about">About</a></li>
+        <!-- aria-current tells screen readers this is the page you're on -->
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
+        <li><a href="index.html#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+
+        <h2 class="section__title">Projects</h2>
+        <p class="page-intro">
+          Things I've built end to end &mdash; scoped, secured, deployed and maintained.
+          Written up as case studies rather than screenshots, because the decisions and the
+          verification are the interesting part.
+        </p>
+
+        <!-- ============ PROJECT: PORTFOLIO SITE ============ -->
+        <article class="project">
+          <div class="project__head">
+            <div class="project__badges">
+              <span class="badge badge--live">Live</span>
+              <span class="badge badge--year">2026</span>
+            </div>
+            <h3 class="project__title">Portfolio Site</h3>
+            <p class="project__tagline">
+              This site. A statically generated professional presence, built from scratch
+              and hardened to a defined security standard.
+            </p>
+
+            <div class="project__links">
+              <a class="btn btn--primary" href="https://portfolio.9dimemedia.com">View live</a>
+              <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/DG-portfolio-site" rel="noopener" target="_blank">Source on GitHub</a>
+            </div>
+          </div>
+
+          <dl class="project__facts">
+            <div>
+              <dt>Role</dt>
+              <dd>Sole engineer &mdash; design, build, security and deployment</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>HTML5 &middot; CSS3 &middot; vanilla JavaScript &middot; Git &middot; Vercel</dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd>Specification to live production in a single day</dd>
+            </div>
+          </dl>
+
+          <div class="project__block">
+            <h3>The brief</h3>
+            <p>
+              I needed a professional presence I actually control &mdash; somewhere that says
+              what I do before an interview or a conversation, rather than leaving it to a
+              social profile I don't own. The second goal was deliberate: I wanted to learn
+              modern web delivery properly, from source file to live domain, by doing it
+              rather than reading about it.
+            </p>
+            <p>
+              The requirements were pinned down in writing before a line of code was
+              committed &mdash; audience, must-have versus nice-to-have, what the site
+              deliberately would <em>not</em> do, and how it would be hosted.
+            </p>
+          </div>
+
+          <div class="project__block">
+            <h3>Key decisions</h3>
+            <ul class="checklist">
+              <li>
+                <strong>Static, not dynamic.</strong> Nothing here needs a server to think.
+                Every page is written in advance and served unchanged, which removes the
+                database, the session layer and the injection surface entirely. The cheapest
+                vulnerability to fix is the one you never build.
+              </li>
+              <li>
+                <strong>No framework.</strong> A portfolio has almost no state, so a
+                component library would have added a build system and an abstraction layer
+                for no functional gain &mdash; and obscured what the browser is actually
+                doing. Plain HTML, CSS and JavaScript, deliberately.
+              </li>
+              <li>
+                <strong>Zero runtime dependencies.</strong> No third-party packages ship to
+                production. That means no dependency vulnerabilities, no supply-chain
+                exposure, and nothing to patch on somebody else's release schedule.
+              </li>
+              <li>
+                <strong>Own the pipeline.</strong> A hosted site builder would have been
+                faster to stand up but would have meant no control over security headers and
+                no way to leave. Owning the repository keeps both.
+              </li>
+              <li>
+                <strong>Ship a small scope well.</strong> Features that could not be done
+                properly were cut rather than half-built, and recorded as deferred with the
+                reasoning attached.
+              </li>
+            </ul>
+          </div>
+
+          <div class="project__block">
+            <h3>How it's built</h3>
+            <ul class="checklist">
+              <li><strong>Semantic, accessible markup</strong> &mdash; skip navigation, managed focus states, ARIA state kept in sync with what's on screen, and reduced-motion preferences respected.</li>
+              <li><strong>Mobile-first CSS</strong> using custom properties, Flexbox and Grid. The narrow layout is the default; wider screens add to it rather than undoing it.</li>
+              <li><strong>A measured colour system.</strong> Every text and interface colour was checked against its background for contrast before use, not chosen by eye. One combination that looked obviously correct failed the standard and was replaced.</li>
+              <li><strong>Generated artefacts, never hand-edited.</strong> The downloadable CV is produced from a single HTML source, so the document and the site can't drift apart.</li>
+              <li><strong>Continuous deployment.</strong> Committing to the main branch builds and publishes automatically, typically inside a minute.</li>
+              <li><strong>Release discipline.</strong> Every deployment is version-tagged with a defined rollback path, and changes are reviewed in a local environment before they reach production.</li>
+            </ul>
+          </div>
+
+          <div class="project__block">
+            <h3>How it's secured</h3>
+            <p>
+              Built against the <strong>OWASP Top 10</strong> and verified against a written
+              standard before each release. The controls below are all independently
+              observable from outside &mdash; that's deliberate: a security posture you can
+              verify is worth more than one you're asked to take on faith.
+            </p>
+            <ul class="checklist">
+              <li><strong>Minimal attack surface by design.</strong> No backend, no database, no authentication and no user accounts &mdash; so there is no query to inject into and no session to steal.</li>
+              <li><strong>A strict Content Security Policy</strong> with no inline-script exemption. Most sites can't manage this; it's possible here because the site carries no inline scripts, no inline styles and loads nothing from a third-party origin. It is the safety net beneath the output-encoding practices, not a substitute for them.</li>
+              <li><strong>Transport hardening</strong> &mdash; modern TLS only, with legacy protocol versions refused, strict transport security enforced, and plain HTTP permanently redirected.</li>
+              <li><strong>Defensive response headers</strong> covering framing, MIME-type sniffing, referrer leakage, cross-origin isolation, and browser feature permissions that this site has no reason to request.</li>
+              <li><strong>Cross-site scripting handled at the source.</strong> Dynamic text is written to the page as text, never parsed as markup &mdash; the habit that prevents the class of bug, with the policy above as the second line.</li>
+              <li><strong>Form abuse controls.</strong> Submissions are handled off-platform with spam filtering in front of them, so no credentials or delivery infrastructure live in the site itself.</li>
+              <li><strong>Supply chain.</strong> Zero production dependencies. Static analysis and secret scanning run on the repository; the full commit history was reviewed for secrets before it was ever made public.</li>
+              <li><strong>Verified, not assumed.</strong> Each release is checked against the live response rather than the intended configuration. The first run of that check caught two real defects that visual review had missed.</li>
+            </ul>
+          </div>
+
+          <div class="project__block">
+            <h3>Measured results</h3>
+            <div class="metrics">
+              <div class="metric"><strong>100 / 100</strong><span>Lighthouse performance &amp; accessibility</span></div>
+              <div class="metric"><strong>100 / 100</strong><span>Best practices &amp; SEO</span></div>
+              <div class="metric"><strong>0</strong><span>production dependencies</span></div>
+              <div class="metric"><strong>&lt; 60s</strong><span>commit to live</span></div>
+            </div>
+          </div>
+
+          <div class="project__block">
+            <h3>What I'd do next</h3>
+            <p>
+              Add further projects as they ship, and privacy-respecting analytics &mdash;
+              enough to know whether the site is doing its job, without tracking the people
+              reading it. Everything deferred from the first release is written down with
+              the reason, so the backlog is a decision record rather than a wish list.
+            </p>
+          </div>
+        </article>
+
+        <p class="page-intro page-intro--foot">
+          More to come &mdash; this is the first of a series.
+          <a href="index.html#contact">Get in touch</a> if you'd like to talk about any of it.
+        </p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__name">Dominique Gowens</p>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/reziliance89/" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@9dimemedia" rel="me noopener" target="_blank">YouTube</a></li>
+        <li><a href="https://github.com/9dimecyber-projects" rel="me noopener" target="_blank">GitHub</a></li>
+      </ul>
+      <p class="site-footer__copy">&copy; <span id="year">2026</span> Dominique Gowens</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

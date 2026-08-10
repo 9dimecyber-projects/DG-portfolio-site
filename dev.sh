@@ -25,4 +25,4 @@ echo "────────────────────────�
 echo ""
 
 # 0.0.0.0 so other devices on the network can reach it
-python3 -m http.server "$PORT" --bind 0.0.0.0
+python3 "$(dirname "$0")/devserver.py" "$PORT"
