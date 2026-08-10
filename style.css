@@ -525,6 +525,9 @@ body {
 }
 .badge--live { background: var(--accent); color: var(--on-accent); }
 .badge--year { background: transparent; color: var(--accent-soft); border: 1px solid var(--accent-dim); }
+/* For projects that are real and in use but not a public URL you can click.
+   Deliberately not red: red means "go look at it", and there's nothing to look at. */
+.badge--use { background: var(--surface); color: var(--ink); border: 1px solid var(--line-ui); }
 
 .project__links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 

@@ -190,8 +190,234 @@
           </div>
         </article>
 
+        <!-- ============ PROJECT: PERSONAL KNOWLEDGE VAULT ============ -->
+        <article class="project" id="vault">
+          <div class="project__head">
+            <div class="project__badges">
+              <span class="badge badge--use">In daily use</span>
+              <span class="badge badge--year">2026</span>
+            </div>
+            <h3 class="project__title">Personal Knowledge Vault</h3>
+            <p class="project__tagline">
+              A second brain an AI agent runs with me. Plain markdown files, a written
+              operating specification the agent is held to, and an audit trail of every
+              change since day one &mdash; used every day to keep bills, appointments,
+              renewals, upkeep and study on the rails.
+            </p>
+
+            <div class="project__links">
+              <a class="btn btn--primary" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">Get the starter kit</a>
+              <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/second-brain-starter/blob/main/BOOTSTRAP.md" rel="noopener" target="_blank">The bootstrap prompt</a>
+            </div>
+          </div>
+
+          <dl class="project__facts">
+            <div>
+              <dt>Role</dt>
+              <dd>Sole designer, operator and maintainer</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Markdown &middot; YAML frontmatter &middot; Obsidian &middot; Dataview &middot; Claude Code &middot; Git</dd>
+            </div>
+            <div>
+              <dt>Scale</dt>
+              <dd>533 notes, 138 folders, in continuous use since June 2026</dd>
+            </div>
+          </dl>
+
+          <div class="project__block">
+            <h3>The brief</h3>
+            <p>
+              Personal administration isn't a memory problem, it's a scheduling problem
+              wearing a memory problem's clothes. A certification lapses, a subscription
+              renews at a price you'd have argued with, a service interval passes, a
+              warranty expires three weeks before the thing breaks. None of that is
+              forgotten because it was never written down &mdash; it's forgotten because
+              nothing brought it back at the moment it mattered.
+            </p>
+            <p>
+              Every note app I'd tried failed at the same point: filing is manual work, and
+              manual work is the thing that stops. So the requirement wasn't a better place
+              to put notes. It was a system where <strong>something else does the
+              filing</strong> &mdash; where I hand over a statement, a photo of a receipt, a
+              forwarded confirmation, and it lands in the right place with the dates
+              extracted, without me choosing a folder.
+            </p>
+          </div>
+
+          <div class="project__block">
+            <h3>Why not an app</h3>
+            <p>
+              I costed the alternatives before building anything, the same way I do on every
+              project. Hosted tools win on polish and lose on the two things that decided it
+              here.
+            </p>
+            <ul class="checklist">
+              <li>
+                <strong>An agent needs to read and write the store directly.</strong> Behind
+                a proprietary database, every operation becomes an API integration, rate
+                limits and all. Against a folder of text files it's just reading and
+                writing files &mdash; which is what these tools are already good at. That
+                single property is what makes the whole system possible.
+              </li>
+              <li>
+                <strong>Plain files outlive their software.</strong> Markdown and YAML are
+                readable in any text editor, on any machine, in twenty years. The editor,
+                the plugins and the agent are all replaceable around the files; a hosted
+                workspace makes the files hostage to the vendor's roadmap and pricing.
+              </li>
+              <li>
+                <strong>No lock-in worth paying for.</strong> Databases, boards and
+                automations are what you buy from a hosted tool. None of them were the
+                bottleneck. The bottleneck was filing, and filing is exactly what none of
+                them do.
+              </li>
+              <li>
+                <strong>Deliberately accepted:</strong> no mobile agent, no notifications,
+                no multi-user permissions, and dashboards that are only as good as the
+                metadata behind them. Recorded as trade-offs with reasoning, not discovered
+                later as disappointments.
+              </li>
+            </ul>
+          </div>
+
+          <div class="project__block">
+            <h3>The specification is the product</h3>
+            <p>
+              The folders are the least interesting part &mdash; any filing scheme works if
+              it's followed. What makes this reliable is a single specification file the
+              agent reads at the start of every session: roughly 5,800 words defining how
+              the system behaves.
+            </p>
+            <ul class="checklist">
+              <li><strong>A routing table</strong> mapping each kind of incoming thing to exactly one destination and one template, so filing is a lookup rather than a judgement call made differently each time.</li>
+              <li><strong>A closed tag vocabulary.</strong> The agent may propose a new tag; it may not invent one. Uncontrolled tags are how a tag system becomes a synonym problem.</li>
+              <li><strong>A quality bar per note type.</strong> A bill without an amount, a due date and its autopay status isn't finished &mdash; those are precisely the fields that matter when something is about to charge you or lapse. A goal with no date is a wish.</li>
+              <li><strong>An explicit ask-first list.</strong> Deleting, moving, merging suspected duplicates, inventing structure. Anything irreversible or anything that changes the system itself stops and asks.</li>
+              <li><strong>Fabrication rules.</strong> Never guess a figure, a provider or a date &mdash; write TBD. Never write account numbers, card numbers or credentials into a note; record where the real thing lives.</li>
+            </ul>
+            <p>
+              This is the same discipline as writing a runbook, applied to a
+              non-deterministic operator. You cannot test an agent into behaving; you
+              constrain it, then verify the output.
+            </p>
+          </div>
+
+          <div class="project__block">
+            <h3>Four mechanisms that do the work</h3>
+            <ul class="checklist">
+              <li><strong>The operating specification</strong> &mdash; described above. Read every session, revised only with my approval.</li>
+              <li><strong>An append-only change log.</strong> One line per change, newest first, from day one. It answers <em>"when did I set that up, and why?"</em> two years later, which is the one thing that cannot be reconstructed after the fact. 229 entries so far.</li>
+              <li><strong>A corrections-to-rules loop.</strong> Every time the agent gets something wrong, the correction is logged as a lesson. Lessons are reviewed in batches and become proposed changes to the specification, which I accept or reject. 26 logged, 9 promoted into standing rules. Crucially, <strong>logging is not changing</strong> &mdash; the structure can't drift underneath me between sessions.</li>
+              <li><strong>A renewals radar.</strong> One page querying the frontmatter of every note in the vault for anything with an expiry: licences, certifications, warranties, insurance, registrations, domains. This is the component that justifies the whole system, and it needed no code &mdash; only consistent metadata.</li>
+            </ul>
+            <p>
+              Two smaller design decisions carry more weight than they look like they should.
+              <strong>Attachments live beside the note that references them</strong>, never
+              in a single global pile, so a receipt and its record never separate. And
+              because the agent only runs on the desktop, each day's journal carries a
+              handoff section &mdash; things captured on a phone, picked up and actioned at
+              the next desktop session. The gap in coverage is designed for rather than
+              wished away.
+            </p>
+          </div>
+
+          <div class="project__block">
+            <h3>Where it went wrong, and what that changed</h3>
+            <p>
+              An agent with file access is a capable, confident, and periodically wrong
+              operator. The interesting engineering here is the countermeasures, and every
+              one of them exists because of a real failure rather than a hypothetical.
+            </p>
+            <ul class="checklist">
+              <li>
+                <strong>It merged three entities into one record.</strong> A multi-vehicle
+                data export was summarised without grouping on the column identifying which
+                vehicle each row belonged to, and one vehicle was credited with all three
+                cars' mileage. The numbers then propagated into another note and would have
+                fed a purchasing decision. <strong>Rule added:</strong> profile any tabular
+                import before summarising it &mdash; row count, and the distinct values of
+                every identity column. If more than one entity is present, split first. If
+                there's no identity column at all, say so rather than letting the folder
+                imply the scope.
+              </li>
+              <li>
+                <strong>It published a causal claim off a correlation.</strong> A near-perfect
+                cross-tabulation in a third-party dataset looked like a mechanism and got
+                written up as one. It was wrong, and a single additional query would have
+                broken it. <strong>Rule added:</strong> a suspiciously clean result is a
+                prompt to hunt for the confounder, not a finding &mdash; and before
+                asserting a mechanism, run the query that should falsify it.
+              </li>
+              <li>
+                <strong>It cited a regulation that doesn't exist.</strong> A limit quoted in
+                an industry article was repeated as statute, and nearly went into a formal
+                letter. <strong>Rule added:</strong> for any legal or regulatory claim that
+                drives a decision, fetch the primary source. Secondary sources are leads,
+                not authority.
+              </li>
+            </ul>
+            <p>
+              The pattern is the point. Each failure became a written rule, in a file the
+              agent reads before it acts again &mdash; so what gets fixed is the class of
+              mistake, not the instance. Two of those three were caught by me reading the
+              output, which is the honest limit of the design: <strong>this is
+              verification-dependent, and it says so out loud.</strong>
+            </p>
+          </div>
+
+          <div class="project__block">
+            <h3>Measured results</h3>
+            <div class="metrics">
+              <div class="metric"><strong>533</strong><span>notes across 138 folders</span></div>
+              <div class="metric"><strong>229</strong><span>changes logged since day one</span></div>
+              <div class="metric"><strong>26 &rarr; 9</strong><span>corrections logged, promoted to rules</span></div>
+              <div class="metric"><strong>23</strong><span>note templates in service</span></div>
+            </div>
+            <p>
+              The number I care about isn't in that grid: nothing dated has lapsed
+              unnoticed since the radar went in. Every renewal, service interval and
+              expiry now surfaces on one page instead of living in my head.
+            </p>
+          </div>
+
+          <div class="project__block">
+            <h3>Build your own</h3>
+            <p>
+              The structure here is generic on purpose, so I've published the skeleton as a
+              template repository: the folder layout, a specification file with your details
+              left as placeholders, ten note templates, the log and corrections files, the
+              renewals queries, and full setup instructions for both the editor and the
+              agent.
+            </p>
+            <p>
+              The part worth copying is the <strong>bootstrap prompt</strong>. It doesn't
+              build anything on first run &mdash; it interviews you, shows you the structure
+              and the exact specification changes it intends to make, and waits for your
+              approval. A generic vault is one you stop opening in three weeks; the
+              interview is what makes it yours. Expect about 45 minutes, most of it talking.
+            </p>
+            <div class="project__links">
+              <a class="btn btn--primary" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">second-brain-starter on GitHub</a>
+            </div>
+          </div>
+
+          <div class="project__block">
+            <h3>What I'd do next</h3>
+            <p>
+              Two gaps are worth closing. Dashboards silently under-report when a field is
+              missing, so an empty table looks like good news when it may just be bad
+              metadata &mdash; that wants a staleness and completeness check rather than more
+              discipline. And the radar is passive: it's correct whenever I look at it, which
+              is not the same as telling me. A scheduled agent run that surfaces the next
+              thirty days without being asked is the obvious next step.
+            </p>
+          </div>
+        </article>
+
         <p class="page-intro page-intro--foot">
-          More to come &mdash; this is the first of a series.
+          More to come &mdash; these are the first of a series.
           <a href="index.html#contact">Get in touch</a> if you'd like to talk about any of it.
         </p>
 
