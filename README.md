@@ -32,6 +32,7 @@ history, so you can always roll forward again.
 |---|---|
 | `v1` | First live version — clean professional light theme, navy accent |
 | `v2` | Rebrand — black background, 9Dime red, logo in header |
+| `v3` | Workflow scripts — dev/deploy/rollback. **Currently live** |
 
 `git tag -n1` for the current list.
 
