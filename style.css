@@ -1,38 +1,51 @@
 /* ============================================================
    DOMINIQUE GOWENS — PORTFOLIO SITE
+   Dark theme: black background, 9Dime brand red accents.
+
    Mobile-first: the plain rules are the PHONE layout.
    @media (min-width: …) blocks ADD complexity for bigger screens.
-   Written this way round because it is far easier than undoing
-   a desktop layout on a small screen.
    ============================================================ */
 
 /* ---------- 1. DESIGN TOKENS ----------
-   CSS custom properties = variables. Defined once here, used everywhere.
-   Change the accent in one place and the whole site follows. */
-:root {
-  --navy:      #12263f;
-  --navy-dark: #0b1a2d;
-  --ink:       #16202b;
-  --muted:     #5c6b7a;
-  --line:      #e2e8ef;
-  --bg:        #ffffff;
-  --bg-soft:   #f6f9fc;
-  --accent:    #1d4ed8;
-  --accent-ink:#ffffff;
+   Both brand colours are sampled directly from the logo file:
+   it contains exactly two — #ffffff and #ff0000.
 
-  --radius:    10px;
-  --maxw:      1080px;
+   Every value below was measured for contrast, not chosen by eye.
+   Ratios are against --bg (#000). WCAG AA needs 4.5:1 for normal
+   text, 3:1 for large text and for UI components like input borders. */
+:root {
+  --bg:          #000000;
+  --bg-soft:     #0d0d0d;   /* alternating section bands */
+  --surface:     #151515;   /* cards, tags, inputs — lifted off the page */
+
+  --ink:         #f2f2f2;   /* body text            18.76:1  ✓ */
+  --muted:       #a8a8a8;   /* secondary text        8.83:1  ✓ */
+
+  --line:        #262626;   /* decorative dividers — no contrast requirement */
+  --line-ui:     #6b6b6b;   /* input borders         3.94:1  ✓ (UI components need 3:1) */
+
+  --accent:      #ff0000;   /* brand red             5.25:1  ✓ */
+  --accent-soft: #ff4d4d;   /* hover / emphasis      6.42:1  ✓ */
+  --accent-dim:  #7a0000;   /* deep red for fills and rings */
+
+  /* Text placed ON a red background.
+     Counterintuitive but measured: white on #ff0000 is only 4.00:1 and FAILS AA.
+     Black on #ff0000 is 5.25:1 and passes. So red buttons get black labels. */
+  --on-accent:   #000000;
+
+  --radius:      10px;
+  --maxw:        1080px;
   --maxw-narrow: 680px;
 
-  /* System font stack: uses whatever the visitor's OS already has.
-     Zero download, instant render, no third-party request. */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, sans-serif;
+
+  /* Tells the browser this is a dark page, so scrollbars, form controls
+     and autofill styling render dark instead of light-on-dark. */
+  color-scheme: dark;
 }
 
-/* ---------- 2. RESET ----------
-   Browsers ship their own default margins. Clearing them means
-   the layout you see is the layout you wrote. */
+/* ---------- 2. RESET ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -48,7 +61,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Respect users who have asked their OS to reduce motion */
+::selection { background: var(--accent); color: var(--on-accent); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
@@ -72,8 +86,9 @@ body {
   margin-bottom: 1.75rem;
   position: relative;
   padding-bottom: 0.75rem;
+  color: #fff;
 }
-.section__title::after {          /* the small accent rule under each heading */
+.section__title::after {
   content: "";
   position: absolute;
   left: 0; bottom: 0;
@@ -87,8 +102,9 @@ body {
 .skip-link {
   position: absolute;
   left: -9999px;
-  background: var(--navy);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
   padding: 0.75rem 1rem;
   z-index: 100;
 }
@@ -103,8 +119,8 @@ body {
 /* ---------- 5. HEADER / NAV ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 .nav {
@@ -114,14 +130,12 @@ body {
   min-height: 4rem;
   flex-wrap: wrap;
 }
-.nav__brand {
-  font-weight: 700;
-  color: var(--navy);
-  text-decoration: none;
-  letter-spacing: -0.01em;
+.nav__brand { display: flex; align-items: center; }
+.nav__brand img {
+  height: 30px;              /* width follows the 4.9:1 aspect ratio */
+  width: auto;
 }
 
-/* Hamburger — visible on phones only */
 .nav__toggle {
   display: grid; gap: 5px;
   background: none; border: 0; cursor: pointer;
@@ -130,14 +144,15 @@ body {
 .nav__toggle span {
   display: block; width: 24px; height: 2px;
   background: var(--ink); border-radius: 2px;
-  transition: transform 0.2s, opacity 0.2s;
+  transition: transform 0.2s, opacity 0.2s, background 0.2s;
 }
+.nav__toggle[aria-expanded="true"] span { background: var(--accent); }
 .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .nav__menu {
-  display: none;                 /* hidden on phones until toggled */
+  display: none;
   width: 100%;
   padding-block: 0.75rem 1rem;
   gap: 0.25rem;
@@ -154,31 +169,28 @@ body {
   transition: color 0.15s;
 }
 .nav__menu a:hover { color: var(--accent); }
-.nav__cta {
-  color: var(--navy) !important;
-  font-weight: 600;
-}
+.nav__cta { color: var(--ink) !important; font-weight: 600; }
 
 /* ---------- 6. HERO ---------- */
 .hero {
   padding-block: 3.5rem 3rem;
   background:
-    radial-gradient(900px 380px at 15% -10%, #eaf1fb 0%, transparent 60%),
+    radial-gradient(900px 400px at 12% -15%, rgba(255, 0, 0, 0.16) 0%, transparent 62%),
     var(--bg);
 }
 .hero__eyebrow {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--muted);
-  font-weight: 600;
+  color: var(--accent);
+  font-weight: 700;
   margin-bottom: 0.75rem;
 }
 .hero__title {
-  font-size: clamp(2.1rem, 8vw, 3.4rem);   /* clamp = fluid type, no breakpoints needed */
+  font-size: clamp(2.1rem, 8vw, 3.4rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--navy);
+  color: #ffffff;
 }
 .hero__subtitle {
   font-size: clamp(1.05rem, 3.6vw, 1.35rem);
@@ -188,7 +200,7 @@ body {
 }
 .hero__lede {
   margin-top: 1.25rem;
-  max-width: 60ch;                          /* ~60 characters is the readable line length */
+  max-width: 60ch;
   color: var(--muted);
   font-size: 1.03rem;
 }
@@ -207,7 +219,7 @@ body {
 .hero__stats strong {
   display: block;
   font-size: 1.6rem;
-  color: var(--navy);
+  color: var(--accent);
   letter-spacing: -0.02em;
 }
 .hero__stats span { color: var(--muted); font-size: 0.9rem; }
@@ -218,17 +230,24 @@ body {
   padding: 0.72rem 1.35rem;
   border-radius: var(--radius);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.15s, transform 0.08s, border-color 0.15s;
+  transition: background 0.15s, transform 0.08s, border-color 0.15s, color 0.15s;
 }
 .btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--navy); color: #fff; }
-.btn--primary:hover { background: var(--navy-dark); }
-.btn--ghost { background: #fff; color: var(--navy); border-color: var(--line); }
-.btn--ghost:hover { border-color: var(--navy); }
+
+/* Black label on red — see the --on-accent note in the tokens block */
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:hover { background: var(--accent-soft); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+.btn--ghost:hover { border-color: var(--accent); background: rgba(255,0,0,0.08); }
 .btn--full { width: 100%; }
 
 /* ---------- 8. TIMELINE (experience) ---------- */
@@ -238,12 +257,12 @@ body {
   padding-left: 1.25rem;
   border-left: 2px solid var(--line);
 }
-.timeline__item::before {         /* the dot on the line */
+.timeline__item::before {
   content: "";
   position: absolute;
   left: -7px; top: 0.55rem;
   width: 12px; height: 12px;
-  background: #fff;
+  background: var(--bg);
   border: 3px solid var(--accent);
   border-radius: 50%;
 }
@@ -260,21 +279,22 @@ body {
 .timeline__badge {
   font-size: 0.7rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.06em;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--on-accent);
   padding: 0.15rem 0.5rem; border-radius: 999px;
 }
-/* Darker than --muted: on the pale --line background, #5c6b7a measured 4.43:1,
-   just under the 4.5:1 WCAG AA minimum for small text. #4a5866 gives 5.91:1. */
-.timeline__badge--soft { background: var(--line); color: #4a5866; }
-.timeline__role {
-  font-size: 1.1rem; color: var(--navy); letter-spacing: -0.01em;
+/* Muted variant: deep red fill with a light red label */
+.timeline__badge--soft {
+  background: rgba(255, 0, 0, 0.15);
+  color: var(--accent-soft);
+  border: 1px solid var(--accent-dim);
 }
-.timeline__lead { color: var(--muted); font-weight: 500; }
+.timeline__role { font-size: 1.1rem; color: #fff; letter-spacing: -0.01em; }
+.timeline__lead { color: var(--accent-soft); font-weight: 500; }
 .timeline__org { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.7rem; }
 .timeline__points { display: grid; gap: 0.45rem; }
 .timeline__points li {
   position: relative; padding-left: 1.1rem;
-  font-size: 0.95rem; color: #2c3a49;
+  font-size: 0.95rem; color: #d6d6d6;
 }
 .timeline__points li::before {
   content: "";
@@ -282,28 +302,31 @@ body {
   width: 5px; height: 5px; border-radius: 50%;
   background: var(--accent);
 }
+.timeline__points strong { color: #fff; }
 
 /* ---------- 9. SKILLS ---------- */
 .skills { display: grid; gap: 1.75rem; }
 .skills__group h3 {
   font-size: 0.82rem; text-transform: uppercase;
-  letter-spacing: 0.08em; color: var(--muted);
+  letter-spacing: 0.08em; color: var(--accent);
   margin-bottom: 0.8rem;
 }
 .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tags li {
-  background: var(--bg-soft);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
   font-size: 0.87rem;
-  color: #2c3a49;
+  color: #d6d6d6;
+  transition: border-color 0.15s, color 0.15s;
 }
+.tags li:hover { border-color: var(--accent-dim); color: #fff; }
 
 /* ---------- 10. CARDS (certifications) ---------- */
 .cards { display: grid; gap: 1rem; }
 .card {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.25rem;
@@ -315,49 +338,52 @@ body {
   padding: 0.18rem 0.55rem; border-radius: 999px;
   margin-bottom: 0.6rem;
 }
-.card__status--done { background: #dcfce7; color: #14532d; }
-.card__status--wip  { background: #fef3c7; color: #78350f; }
-.card__title { font-size: 1rem; color: var(--navy); }
+/* Both states are red now, distinguished by fill weight rather than hue:
+   solid = earned, outlined = in progress. */
+.card__status--done { background: var(--accent); color: var(--on-accent); }
+.card__status--wip  {
+  background: transparent; color: var(--accent-soft);
+  border: 1px solid var(--accent-dim);
+}
+.card__title { font-size: 1rem; color: #fff; }
 .card__meta { font-size: 0.87rem; color: var(--muted); margin-top: 0.2rem; }
 
 .education { margin-top: 2.25rem; }
 .education__title {
   font-size: 0.82rem; text-transform: uppercase;
-  letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.8rem;
+  letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.8rem;
 }
 .education__list { display: grid; gap: 0.9rem; }
-.education__list strong { display: block; color: var(--navy); font-size: 0.98rem; }
+.education__list strong { display: block; color: #fff; font-size: 0.98rem; }
 .education__list span { color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- 11. PROSE ---------- */
 .prose { max-width: 68ch; display: grid; gap: 1rem; }
-.prose p { color: #2c3a49; }
+.prose p { color: #d6d6d6; }
 
 /* ---------- 12. FORM ---------- */
 .form { display: grid; gap: 1rem; }
 .form__row { display: grid; gap: 1rem; }
 .form__field { display: grid; gap: 0.35rem; }
-.form__field span {
-  font-size: 0.85rem; font-weight: 600; color: var(--navy);
-}
+.form__field span { font-size: 0.85rem; font-weight: 600; color: #fff; }
+
 .form input, .form textarea {
   font: inherit;
   padding: 0.7rem 0.85rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-ui);   /* 3.94:1 — inputs are UI components */
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   width: 100%;
 }
+.form input::placeholder, .form textarea::placeholder { color: #8a8a8a; }
 .form input:focus, .form textarea:focus {
   border-color: var(--accent);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.25);
 }
 .form textarea { resize: vertical; }
 
-/* Honeypot: pushed far off-screen rather than display:none,
-   because some bots skip hidden fields but not off-screen ones. */
 .form__honeypot {
   position: absolute;
   left: -9999px;
@@ -365,13 +391,14 @@ body {
   overflow: hidden;
 }
 .form__note { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; }
-.form__note[data-state="error"] { color: #b91c1c; }
-.form__note[data-state="ok"]    { color: #15803d; }
+.form__note[data-state="error"] { color: var(--accent-soft); }
+.form__note[data-state="ok"]    { color: #4ade80; }
 
 /* ---------- 13. FOOTER ---------- */
 .site-footer {
-  background: var(--navy);
-  color: #cbd5e1;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   padding-block: 2rem;
   margin-top: 1rem;
 }
@@ -379,16 +406,14 @@ body {
 .site-footer__name { color: #fff; font-weight: 700; }
 .social { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 .social a {
-  color: #cbd5e1; text-decoration: none; font-size: 0.92rem;
+  color: var(--muted); text-decoration: none; font-size: 0.92rem;
   border-bottom: 1px solid transparent; transition: color 0.15s, border-color 0.15s;
 }
-.social a:hover { color: #fff; border-bottom-color: #fff; }
-.site-footer__copy { font-size: 0.85rem; color: #94a3b8; }
+.social a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.site-footer__copy { font-size: 0.85rem; color: #8a8a8a; }
 
 /* ============================================================
    14. WIDER SCREENS
-   Everything above is the phone. These blocks add layout as
-   the viewport grows.
    ============================================================ */
 
 @media (min-width: 640px) {
@@ -396,12 +421,13 @@ body {
   .form__row   { grid-template-columns: 1fr 1fr; }
   .cards       { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .section     { padding-block: 4.5rem; }
+  .nav__brand img { height: 34px; }
 }
 
 @media (min-width: 860px) {
-  .nav__toggle { display: none; }        /* no hamburger on desktop */
+  .nav__toggle { display: none; }
   .nav__menu {
-    display: flex !important;            /* always visible, laid out in a row */
+    display: flex !important;
     flex-direction: row;
     align-items: center;
     width: auto;
@@ -409,28 +435,32 @@ body {
     padding-block: 0;
   }
   .nav__cta {
-    border: 1px solid var(--line);
+    border: 1px solid var(--accent-dim);
     border-radius: var(--radius);
     padding: 0.45rem 0.95rem !important;
+    color: var(--accent) !important;
   }
+  .nav__cta:hover { background: rgba(255,0,0,0.1); }
 
   .hero { padding-block: 5.5rem 4.5rem; }
   .skills { grid-template-columns: repeat(3, 1fr); gap: 2.25rem; }
   .timeline__item { padding-left: 1.75rem; }
   .section__title { font-size: 1.75rem; }
 
-  .site-footer__inner {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
+  .site-footer__inner { grid-template-columns: 1fr auto; align-items: center; }
   .site-footer__copy { grid-column: 1 / -1; }
 }
 
 /* ---------- 15. PRINT ----------
-   Someone will print this or save it as PDF. Make it not look broken. */
+   Printing a black page wastes ink and looks wrong, so the print
+   stylesheet flips back to dark-on-white. */
 @media print {
   .site-header, .nav, .hero__actions, .form, .skip-link { display: none; }
-  body { color: #000; }
-  .section--alt { background: none; }
+  body { color: #000; background: #fff; }
+  .hero, .section--alt, .site-footer, .card, .tags li { background: none !important; }
+  .hero__title, .section__title, .timeline__role, .card__title,
+  .education__list strong, .site-footer__name { color: #000; }
+  .hero__subtitle, .hero__eyebrow, .hero__stats strong,
+  .skills__group h3, .education__title { color: #c00; }
   a { text-decoration: none; color: #000; }
 }

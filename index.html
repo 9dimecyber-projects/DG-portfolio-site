@@ -13,6 +13,9 @@
   <!-- viewport: without this line, phones pretend to be desktops and zoom out. Required for responsive design -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Colours the browser chrome on mobile (address bar) to match the page -->
+  <meta name="theme-color" content="#000000">
+
   <title>Dominique Gowens — Security &amp; Cloud Engineer</title>
   <meta name="description" content="Security and Cloud Engineer with 13 years in IT. Vulnerability management, incident response, cloud security architecture, and GRC across hybrid AWS, Microsoft 365 and on-premises environments.">
 
@@ -44,7 +47,15 @@
   <!-- ============ NAV ============ -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a href="#top" class="nav__brand">Dominique&nbsp;Gowens</a>
+      <!--
+        width/height attributes are not the display size (CSS controls that) —
+        they tell the browser the aspect ratio up front so it can reserve the
+        right space before the image loads. Without them the page visibly
+        jumps as it loads, which Lighthouse penalises as layout shift.
+      -->
+      <a href="#top" class="nav__brand" aria-label="Home">
+        <img src="assets/logo.png" alt="9Dime Media" width="748" height="153">
+      </a>
 
       <!-- aria-expanded is read aloud by screen readers; JS keeps it in sync -->
       <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
