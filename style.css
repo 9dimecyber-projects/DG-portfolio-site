@@ -7,8 +7,8 @@
    ============================================================ */
 
 /* ---------- 1. DESIGN TOKENS ----------
-   Both brand colours are sampled directly from the logo file:
-   it contains exactly two — #ffffff and #ff0000.
+   Both brand colours come from the 9Dime Cyber brand kit (#ffffff and
+   #ff0000) — the same pair the original 9Dime Media logo used.
 
    Every value below was measured for contrast, not chosen by eye.
    Ratios are against --bg (#000). WCAG AA needs 4.5:1 for normal
@@ -132,7 +132,7 @@ body {
 }
 .nav__brand { display: flex; align-items: center; }
 .nav__brand img {
-  height: 30px;              /* width follows the 4.9:1 aspect ratio */
+  height: 30px;              /* width follows the 7.1:1 aspect ratio */
   width: auto;
 }
 

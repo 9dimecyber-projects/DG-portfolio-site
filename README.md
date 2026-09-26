@@ -46,13 +46,15 @@ history, so you can always roll forward again.
 | `resume.html` | Print source for the resume PDF — **edit this, not the PDF** |
 | `build-resume.sh` | Regenerates `assets/resume.pdf` via headless Chrome |
 | `vercel.json` | Security headers (CSP, HSTS, etc.) |
-| `favicon.svg` | Tab icon |
-| `assets/logo.png` | Header logo, cropped from the original |
-| `assets/logo-original.png` | Source logo — 938×938, mostly transparent padding |
+| `assets/favicon-32.png` | Tab icon — 9D monogram on a black tile with a red border |
+| `assets/apple-touch-icon.png` | iPhone home-screen icon (180×180), same design |
+| `assets/logo.png` | Header logo — 9Dime Cyber horizontal lockup, trimmed, 643×90 (3× the 30px display height) |
+| `assets/logo-original.png` | Previous 9Dime Media logo — kept for reference, not served |
 
 ## Brand
 
-Both colours come from the logo file, which contains exactly two:
+**9Dime Cyber** (switched from 9Dime Media in v7). Source kit lives in the vault:
+`70 - 9DimeCyber/9Dime Cyber Brand/`. Both brands share the same two colours:
 
 - **`#ffffff`** white
 - **`#ff0000`** red
