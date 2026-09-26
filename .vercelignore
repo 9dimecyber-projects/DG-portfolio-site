@@ -1,0 +1,4 @@
+# Development-only files: never served
+.impeccable/
+PRODUCT.md
+DESIGN.md

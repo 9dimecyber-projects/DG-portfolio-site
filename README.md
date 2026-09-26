@@ -48,7 +48,7 @@ history, so you can always roll forward again.
 | `vercel.json` | Security headers (CSP, HSTS, etc.) |
 | `assets/favicon-32.png` | Tab icon — 9D monogram on a black tile with a red border |
 | `assets/apple-touch-icon.png` | iPhone home-screen icon (180×180), same design |
-| `assets/logo.png` | Header logo — 9Dime Cyber horizontal lockup, trimmed, 643×90 (3× the 30px display height) |
+| `assets/logo.png` | Header logo — 9Dime Cyber horizontal lockup, trimmed, 429×60 (2× the 26–30px display height; 3× cost 0.2s of mobile LCP) |
 | `assets/logo-original.png` | Previous 9Dime Media logo — kept for reference, not served |
 
 ## Brand

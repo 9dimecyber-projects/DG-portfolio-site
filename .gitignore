@@ -17,3 +17,7 @@
 # Dependencies / build output (none yet, but set the habit)
 node_modules/
 dist/
+
+# Impeccable working files — regenerable, not source
+.impeccable/review/
+.impeccable/questions/

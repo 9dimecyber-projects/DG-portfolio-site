@@ -1,0 +1,103 @@
+{
+  "title": "Portfolio Site: choose the 9Dime Cyber visual world",
+  "question": "The roll assigned Network Topology. Keep it, take the pick, take the category standard, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Network Topology",
+      "kicker": "THE ROLL",
+      "lineage": "network architecture and trust-boundary diagrams",
+      "thesis": "The site is laid out as your own network diagram: each section is a zone, and one red trust boundary runs through it.",
+      "palette": ["#000000", "#1A1A1A", "#FFFFFF", "#FF0000", "#333333"],
+      "materials": ["hairline topology lines at one weight", "wide-tracked Montserrat zone labels", "status marks: ✓ verified, ◌ in progress"],
+      "viewport": "Left 60%: your name as the core node, with Résumé and Contact as its two exits. Right 40%: the headshot inside a labelled zone. A single red boundary line runs the page's spine.",
+      "risk": "Diagram lines can turn decorative. Every line must connect real sections, or it becomes clip art.",
+      "raised": [
+        {"from": "challenger-automata", "raise": "Red is reserved for the one active thing: the current section, the focused link, the primary action."},
+        {"from": "challenger-ikebana", "raise": "The composition stays asymmetric, and empty zones are left open on purpose."},
+        {"from": "challenger-loteria", "raise": "Every zone is numbered and named together: 01 · ABOUT, 02 · PROJECTS."},
+        {"from": "challenger-cutting-bench", "raise": "State is shown by a mark, not a colour: ✓ earned and ◌ in progress on the certifications."},
+        {"from": "challenger-algorave", "raise": "Hovering a link lights its route on the diagram before you click."},
+        {"from": "challenger-menhera", "raise": "One line weight for every stroke on the page."}
+      ],
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav: zone index", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "core node: name + title", "x": 0, "y": 1, "w": 7, "h": 4, "accent": true},
+        {"label": "headshot zone", "x": 7, "y": 1, "w": 5, "h": 5},
+        {"label": "exits: résumé / contact", "x": 0, "y": 5, "w": 7, "h": 1},
+        {"label": "trust boundary", "x": 6, "y": 6, "w": 1, "h": 4, "accent": true},
+        {"label": "01 about", "x": 0, "y": 6, "w": 6, "h": 2},
+        {"label": "02 projects", "x": 7, "y": 6, "w": 5, "h": 2},
+        {"label": "03 experience", "x": 0, "y": 8, "w": 6, "h": 2},
+        {"label": "04 certs", "x": 7, "y": 8, "w": 5, "h": 2}
+      ]}
+    },
+    {
+      "id": "model-pick",
+      "label": "Assessment Report",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "penetration-test and security-assessment reports",
+      "thesis": "The site is set as the security assessment a hiring manager already trusts: executive summary first, findings underneath.",
+      "palette": ["#000000", "#FFFFFF", "#FF0000", "#1A1A1A"],
+      "materials": ["numbered findings tables", "scope and methodology blocks", "report-style running header"],
+      "viewport": "An executive-summary page: a title block and a scope line, then three key findings mapped to real facts (13 years, the 10,000-user migration, lead security role).",
+      "risk": "The most familiar direction for a security portfolio. Scoring your own strengths as report findings can read as a gimmick.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "report header", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "title block + scope", "x": 0, "y": 1, "w": 8, "h": 3, "accent": true},
+        {"label": "photo", "x": 8, "y": 1, "w": 4, "h": 3},
+        {"label": "key findings table", "x": 0, "y": 4, "w": 12, "h": 3},
+        {"label": "detailed sections", "x": 0, "y": 7, "w": 12, "h": 3}
+      ]}
+    },
+    {"id": "challenger-automata", "label": "Paper Automata", "verdict": "declined", "lineage": "hand-cranked paper kinetic sculpture",
+     "thesis": "Folds and linkages that move in procession.", "palette": ["#F5F1E8", "#B08A5A", "#2B2B2B", "#C8102E"],
+     "materials": ["cut paper", "kraft board"], "viewport": "One cranked procession of figures.", "risk": "Whimsy undercuts a senior security engineer.",
+     "case": "Loses on both axes: recruiters don't see themselves in a paper toy.", "kept": "The single crimson fold reserved for what is currently moving.",
+     "hero": "https://impeccable.style/worlds/cards/kinetic-sculpture-automata-crank-paper-menagerie-hero.webp"},
+    {"id": "challenger-ikebana", "label": "Ikebana Alcove", "verdict": "declined", "lineage": "tokonoma ikebana arrangement",
+     "thesis": "Asymmetry and charged emptiness.", "palette": ["#E9E4DA", "#6B5B4B", "#3F5AA8", "#3A2F24"],
+     "materials": ["plaster", "bronze"], "viewport": "One branch in an empty alcove.", "risk": "Too quiet to prove depth.",
+     "case": "Loses on both axes: meditative calm isn't the security story.", "kept": "Deliberate asymmetry, with empty space doing work.",
+     "hero": "https://impeccable.style/worlds/cards/growth-metamorphosis-branching-ikebana-ma-arrangement-hero.webp"},
+    {"id": "challenger-menhera", "label": "Pastel Grimness", "verdict": "declined", "lineage": "menhera character sheets",
+     "thesis": "A sweet mascot with hardware accessories.", "palette": ["#FF9EC7", "#9EF0D0", "#000000"],
+     "materials": ["heavy outline", "bubble type"], "viewport": "A centred mascot character.", "risk": "Wrong register entirely.",
+     "case": "Loses on both axes.", "kept": "One heavy, consistent line so everything reads clearly.",
+     "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-menhera-pastel-grimness-hero.webp"},
+    {"id": "challenger-loteria", "label": "Lotería Night", "verdict": "declined", "lineage": "Mexican lotería cards",
+     "thesis": "Numbered, named icon cards.", "palette": ["#F5C518", "#E0457B", "#1FB5AD", "#000000"],
+     "materials": ["flat carnival colour", "black contour"], "viewport": "A four-by-four tabla.", "risk": "Carnival palette breaks the brand.",
+     "case": "Loses on both axes.", "kept": "Every item named and numbered together.",
+     "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-loteria-tabla-night-hero.webp"},
+    {"id": "challenger-algorave", "label": "Algorave Floor", "verdict": "declined", "lineage": "live-coded music performance",
+     "thesis": "Projected live code as the stage.", "palette": ["#000000", "#39FF14", "#FF00AA", "#FFB000"],
+     "materials": ["monospace buffer", "projector glow"], "viewport": "One live code buffer.", "risk": "This is the neon-hacker rut.",
+     "case": "Loses on both axes: it's the cliché this redesign must avoid.", "kept": "Show what changes before it happens.",
+     "hero": "https://impeccable.style/worlds/cards/medium-native-algorave-source-floor-hero.webp"},
+    {"id": "challenger-cutting-bench", "label": "Cutting Bench", "verdict": "declined", "lineage": "film editing select rail",
+     "thesis": "Sections as frames on one perforated rail.", "palette": ["#000000", "#FF6A13", "#FFFFFF"],
+     "materials": ["film grain", "tape flags"], "viewport": "A rail crossing an orange field.", "risk": "Film vocabulary belongs to 9Dime Media, not Cyber.",
+     "case": "Loses on both axes for this brand, though it would suit 9Dime Media.", "kept": "State as a mark, not a hue.",
+     "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp"}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A dark engineer portfolio played straight: hero, about, experience timeline, skills grid, contact, at full craft.",
+    "palette": ["#000000", "#1A1A1A", "#FFFFFF", "#FF0000"],
+    "materials": ["clean grid", "professional headshot"],
+    "viewport": "Name and title on the left with the headshot on the right, then stacked sections.",
+    "risk": "Looks like every other engineer's portfolio, by design.",
+    "wireframe": {"cols": 12, "rows": 10, "regions": [
+      {"label": "nav", "x": 0, "y": 0, "w": 12, "h": 1},
+      {"label": "hero text", "x": 0, "y": 1, "w": 7, "h": 4, "accent": true},
+      {"label": "photo", "x": 7, "y": 1, "w": 5, "h": 4},
+      {"label": "stats", "x": 0, "y": 5, "w": 12, "h": 1},
+      {"label": "sections", "x": 0, "y": 6, "w": 12, "h": 4}
+    ]}
+  },
+  "steer": true
+}

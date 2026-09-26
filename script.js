@@ -41,14 +41,65 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ---------- 2. FOOTER YEAR ----------
+  /* ---------- 2. ZONE TRACKING (the signature interaction) ----------
+     The zone being read fills its node on the trust boundary red, and its
+     nav link is marked aria-current="location" so screen readers hear the
+     same thing sighted visitors see. Hovering or focusing a nav link
+     outlines its zone's node first: the route lights before you take it.
+
+     IntersectionObserver asks the browser to report when a zone crosses a
+     band in the middle of the viewport. It's far cheaper than listening to
+     every scroll event. */
+  const zones = document.querySelectorAll(".zone[id]");
+  const navLinks = document.querySelectorAll(".nav__menu a");
+
+  function zoneIdFor(link) {
+    const href = link.getAttribute("href") || "";
+    if (link.dataset.zone) { return link.dataset.zone; }
+    return href.charAt(0) === "#" ? href.slice(1) : null;
+  }
+
+  if (zones.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        const id = entry.target.id;
+        zones.forEach(function (zone) {
+          zone.classList.toggle("is-active", zone === entry.target);
+        });
+        navLinks.forEach(function (link) {
+          if (zoneIdFor(link) === id) {
+            link.setAttribute("aria-current", "location");
+          } else if (link.getAttribute("aria-current") === "location") {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+
+    zones.forEach(function (zone) { observer.observe(zone); });
+  }
+
+  navLinks.forEach(function (link) {
+    const id = zoneIdFor(link);
+    const zone = id ? document.getElementById(id) : null;
+    if (!zone) { return; }
+    const on  = function () { zone.classList.add("is-previewed"); };
+    const off = function () { zone.classList.remove("is-previewed"); };
+    link.addEventListener("mouseenter", on);
+    link.addEventListener("mouseleave", off);
+    link.addEventListener("focus", on);
+    link.addEventListener("blur", off);
+  });
+
+  /* ---------- 3. FOOTER YEAR ----------
      Set from the clock so the copyright never goes stale. */
   const year = document.getElementById("year");
   if (year) {
     year.textContent = String(new Date().getFullYear());
   }
 
-  /* ---------- 3. CONTACT FORM ----------
+  /* ---------- 4. CONTACT FORM ----------
      Submits in the background so the visitor stays on the page
      instead of being bounced to the form provider's thank-you screen.
 
