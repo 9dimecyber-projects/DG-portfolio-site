@@ -3,7 +3,7 @@
 PRODUCT.md
 DESIGN.md
 # Workflow scripts and agent docs: repo-only, never served (found public 2026-09-26)
-AGENTS.md
+docs/
 README.md
 *.sh
 devserver.py

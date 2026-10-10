@@ -1,8 +1,20 @@
 # AGENTS.md
 
 Entry point for any developer or AI coding agent working in this repository.
-**Read this before making any change.** Then read `README.md` (workflow), `PRODUCT.md`
-(what the site is for) and `DESIGN.md` (the visual system).
+**Read this before making any change.**
+
+**Docs tier:** Starter (static site, no data, no logins). Moves to Core if a backend,
+database or API is ever added.
+
+## Before you write code
+
+| If you are changing... | Read first |
+|---|---|
+| Anything at all | `docs/ARCHITECTURE.md` + `/README.md` (workflow) |
+| Copy, sections, features, scope | `docs/PRD.md` + `/PRODUCT.md` |
+| UI, layout, styling | `/DESIGN.md` + `docs/DESIGN_SYSTEM.md` |
+| Headers, CSP, anything external | `docs/ARCHITECTURE.md` §3 + `vercel.json` |
+
 
 ## Project
 
@@ -42,6 +54,8 @@ Vault notes: `70 - 9DimeCyber/Experimental Vibe Coding/Projects/Portfolio Site/`
 - [ ] No debug logging or dead code left behind
 - [ ] Two-minute attacker's review of what changed, with findings reported ("none found" counts)
 - [ ] `README.md` updated if the workflow or file layout changed
+- [ ] Any doc the change made untrue updated in the same commit (vault Docs Contract table)
+- [ ] The diff contains only intended changes
 
 ## Progress reporting
 
