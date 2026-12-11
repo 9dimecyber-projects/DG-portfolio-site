@@ -9,7 +9,7 @@ propose a rule (CONSTRAINTS.md) to Dom.
   its inline `<style>` is blocked by the CSP, so anyone who finds it sees an unstyled page.
 - **Root cause:** same class as the scripts: a build input never added to `.vercelignore`.
   Found by the new `check-rules.sh` on its first run.
-- **Fix:** pending (TASKS A2).
+- **Fix:** `.vercelignore` on `main` (`04a33f4`), deployed with the scripts hotfix.
 - **Rule:** already covered by the "every repo-only file in `.vercelignore`" rule, now enforced in CI.
 
 ## 2026-12-11 · Internal scripts publicly served on the live site

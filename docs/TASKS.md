@@ -7,7 +7,7 @@ Playbook retrofit (vault: `Playbook Retrofit Report`).
 ## Phase A · Get the live site right (do first)
 - [ ] **A1 · Deploy the scripts hotfix** (`main` @ `ac73e5f`). **Dom:** `./deploy.sh "stop serving workflow scripts"`.
   Check: `./check-live.sh` shows the five scripts 404.
-- [ ] **A2 · Stop serving `resume.html`.** It's the PDF's source, not linked anywhere, publicly
+- [ ] **A2 · Stop serving `resume.html`.** Fix committed on `main` (`04a33f4`), deploys with A1. It's the PDF's source, not linked anywhere, publicly
   served, and its inline `<style>` is blocked by the CSP. Fix: add `resume.html` to
   `.vercelignore` (it can ride with A1 if Dom agrees). Check: `./check-rules.sh` passes;
   `./check-live.sh` shows it 404.
