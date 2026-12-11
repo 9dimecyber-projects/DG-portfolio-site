@@ -4,6 +4,14 @@ Hallucinations, regressions and incidents, with their root cause and the rule th
 them. Newest on top. After any correction, failed claim or invented API, add an entry here and
 propose a rule (CONSTRAINTS.md) to Dom.
 
+## 2026-12-11 · `resume.html` publicly served and unstyled
+- **What happened:** the PDF's source page returns 200 on the live site. It isn't linked, and
+  its inline `<style>` is blocked by the CSP, so anyone who finds it sees an unstyled page.
+- **Root cause:** same class as the scripts: a build input never added to `.vercelignore`.
+  Found by the new `check-rules.sh` on its first run.
+- **Fix:** pending (TASKS A2).
+- **Rule:** already covered by the "every repo-only file in `.vercelignore`" rule, now enforced in CI.
+
 ## 2026-12-11 · Internal scripts publicly served on the live site
 - **What happened:** `deploy.sh`, `dev.sh`, `rollback.sh`, `build-resume.sh` and `devserver.py`
   returned 200 at portfolio.9dimemedia.com (first found 2026-09-26, still live 2026-12-11).
