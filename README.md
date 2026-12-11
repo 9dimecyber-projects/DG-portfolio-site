@@ -3,38 +3,27 @@
 Static personal site. No build step, no dependencies.
 **Live:** https://portfolio.9dimemedia.com
 
-## Workflow — dev → approve → deploy
-
-Nothing reaches the live site without being reviewed locally first.
+## Run, review, deploy
 
 ```bash
-./dev.sh                        # 1. start the local review server
-                                # 2. look at it — desktop AND phone
-                                # 3. approve
-./deploy.sh "what changed"      # 4. tag previous version, push, tag new release
+./dev.sh                        # local review server (real headers) — desktop and phone
+./check-rules.sh                # house rules: no inline script/style, no package.json, ignores in place
+./deploy.sh "what changed"      # Dom only: tag previous, push, tag release
+./check-live.sh                 # after deploy: headers, pages, internal files 404
 ```
 
-**`deploy.sh` will not push until the currently-live version carries a tag.**
-If it finds the live commit untagged it names it first, so there is always a
-labelled point to return to. It also refuses to run with uncommitted changes.
+Full deploy, rollback and incident steps: `docs/RUNBOOK.md`. Released versions: `git tag -n1`.
 
-```bash
-./rollback.sh                   # list every deployed version
-./rollback.sh v2                # put v2 back live
-```
+## Where everything lives
 
-Rollback creates a *new* commit restoring the old content — it never deletes
-history, so you can always roll forward again.
-
-## Released versions
-
-| Tag | What |
+| Where | What |
 |---|---|
-| `v1` | First live version — clean professional light theme, navy accent |
-| `v2` | Rebrand — black background, 9Dime red, logo in header |
-| `v3` | Workflow scripts — dev/deploy/rollback. **Currently live** |
-
-`git tag -n1` for the current list.
+| `docs/AGENTS.md` | Start here: what to read, how to work, when it's done |
+| `docs/` | Client brief, requirements, architecture, design system, decisions, tasks, handover, runbook |
+| `CLAUDE.md` · `.claude/` | Claude Code entry file, deny rules and hooks |
+| `.github/workflows/` | CI: secret scan, house rules, daily live check |
+| `PRODUCT.md` · `DESIGN.md` · `.impeccable/` | Impeccable design tooling (never served) |
+| Vault: `70 - 9DimeCyber/Experimental Vibe Coding/Projects/Portfolio Site/` | Overview, Changelog, Client Brief (source of truth) |
 
 ## Files
 
@@ -54,7 +43,7 @@ history, so you can always roll forward again.
 ## Brand
 
 **9Dime Cyber** (switched from 9Dime Media in v7). Source kit lives in the vault:
-`70 - 9DimeCyber/9Dime Cyber Brand/`. Both brands share the same two colours:
+`75 - Brand Foundry/Brands/9Dime Cyber/`. Both brands share the same two colours:
 
 - **`#ffffff`** white
 - **`#ff0000`** red

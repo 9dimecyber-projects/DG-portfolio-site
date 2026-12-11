@@ -53,7 +53,7 @@ studies.
 
 ## Brand Commitments
 
-- **9Dime Cyber brand kit** (vault: `70 - 9DimeCyber/9Dime Cyber Brand/`). It has an angular
+- **9Dime Cyber brand kit** (vault: `75 - Brand Foundry/Brands/9Dime Cyber/`). It has an angular
   custom "9DIME" wordmark, wide-tracked red "CYBER" set in **Montserrat**, and a 9D monogram.
 - Palette from the kit: White `#FFFFFF`, Accent Red `#FF0000`, Carbon Black `#000000`,
   Steel/Graphite `#1A1A1A`, Slate Gray `#333333`.

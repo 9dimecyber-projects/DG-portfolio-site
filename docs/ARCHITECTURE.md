@@ -63,7 +63,9 @@ net: even an injected script can't run or send data anywhere except `self` and
 ```
 /                   index.html · projects.html · resume.html · script.js · style.css
 /assets/            images, fonts (self-hosted), resume.pdf
-/docs/              these docs (never served — .vercelignore)
+/docs/              these docs (never served — .vercelignore): AGENTS (start here), CLIENT-BRIEF
+                    (read-only), PRD, ARCHITECTURE, DESIGN_SYSTEM, CONSTRAINTS, DECISIONS,
+                    DEPENDENCIES, TASKS, HANDOVER, MENTAL-MODEL, BUGS, RUNBOOK
 vercel.json         security headers + CSP
 dev.sh · devserver.py   local review server that applies the real headers
 deploy.sh · rollback.sh deploy gate and rollback (never served)

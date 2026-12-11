@@ -3,14 +3,20 @@
 Entry point for any developer or AI coding agent working in this repository.
 **Read this before making any change.**
 
-**Docs tier:** Starter (static site, no data, no logins). Moves to Core if a backend,
-database or API is ever added.
+**Docs:** Starter tier of the vault Docs Contract, plus the Vibe Coder Playbook files with no
+equivalent (option A, 2026-12-11; see `DECISIONS.md`). Moves to Core if a backend, database or
+API is ever added.
 
 ## Before you write code
 
 | If you are changing... | Read first |
 |---|---|
-| Anything at all | `docs/ARCHITECTURE.md` + `/README.md` (workflow) |
+| Anything at all | `docs/HANDOVER.md` (where things stand) + `docs/CONSTRAINTS.md` + `docs/ARCHITECTURE.md` |
+| What to build next | `docs/TASKS.md` |
+| Anything brand, scope or audience | `docs/CLIENT-BRIEF.md` (**read-only**) |
+| Why something is the way it is | `docs/DECISIONS.md` |
+| Deploy, rollback, incidents | `docs/RUNBOOK.md` |
+| Adding a package, font or service | `docs/DEPENDENCIES.md` (default answer: no) |
 | Copy, sections, features, scope | `docs/PRD.md` + `/PRODUCT.md` |
 | UI, layout, styling | `/DESIGN.md` + `docs/DESIGN_SYSTEM.md` |
 | Headers, CSP, anything external | `docs/ARCHITECTURE.md` §3 + `vercel.json` |
@@ -40,12 +46,21 @@ Vault notes: `70 - 9DimeCyber/Experimental Vibe Coding/Projects/Portfolio Site/`
 
 ## Hard rules
 
-- **The site is LIVE. A push is a deploy.** Never `git push`. Commit locally; the owner
-  reviews via `./dev.sh` on desktop and phone, approves, then runs `./deploy.sh "what changed"`.
-- Never rewrite history. Rollback is `./rollback.sh <tag>`, which makes a new commit.
-- Never add an inline script or inline style that the CSP in `vercel.json` would block.
-  Change the policy deliberately or not at all.
-- Never put a secret in this repo. There is no server, so anything here is public.
+They live in `docs/CONSTRAINTS.md` (loaded every session by the root `CLAUDE.md`). The short
+version: **never push or deploy** (Dom runs `./deploy.sh`), never edit `docs/CLIENT-BRIEF.md`,
+no dependencies, no inline script or style, no secrets, and every repo-only file goes in
+`.vercelignore`.
+
+## Session loop (Vibe Coder Playbook, Phase 8)
+
+1. **Start:** read `docs/HANDOVER.md`, pick the next unblocked task in `docs/TASKS.md`.
+2. **Plan:** say the approach, the files you'll touch and how you'll prove it works. Dom approves.
+3. **Build one slice:** one task, end to end. No rewrites of working code outside the plan.
+4. **Prove it:** show the actual output (check scripts, dev server, screenshots). A claim
+   without output is not done.
+5. **Commit:** one commit per working slice, conventional-commit message.
+6. **Record:** `DECISIONS.md` for choices, `BUGS.md` if anything broke (with root cause and a
+   proposed rule), `MENTAL-MODEL.md` if the system changed, and `HANDOVER.md` last.
 
 ## Before you call it done
 
@@ -53,7 +68,8 @@ Vault notes: `70 - 9DimeCyber/Experimental Vibe Coding/Projects/Portfolio Site/`
 - [ ] No console errors, including CSP refusals (which log, not throw)
 - [ ] No debug logging or dead code left behind
 - [ ] Two-minute attacker's review of what changed, with findings reported ("none found" counts)
-- [ ] `README.md` updated if the workflow or file layout changed
+- [ ] `./check-rules.sh` passes
+- [ ] `README.md` / `RUNBOOK.md` updated if the workflow or file layout changed
 - [ ] Any doc the change made untrue updated in the same commit (vault Docs Contract table)
 - [ ] The diff contains only intended changes
 
