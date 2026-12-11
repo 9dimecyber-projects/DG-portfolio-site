@@ -7,3 +7,7 @@ docs/
 README.md
 *.sh
 devserver.py
+# Claude Code + CI config: repo-only, never served (added 2026-12-11)
+CLAUDE.md
+.claude/
+.github/

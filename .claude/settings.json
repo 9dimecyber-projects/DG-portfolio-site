@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push:*)",
+      "Bash(./deploy.sh:*)",
+      "Bash(./rollback.sh:*)",
+      "Bash(bash deploy.sh:*)",
+      "Bash(bash rollback.sh:*)",
+      "Edit(**/docs/CLIENT-BRIEF.md)",
+      "Write(**/docs/CLIENT-BRIEF.md)"
+    ],
+    "ask": [
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)",
+      "Bash(git checkout main:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-paths.py\"" }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.py\"" }
+        ]
+      }
+    ]
+  }
+}
