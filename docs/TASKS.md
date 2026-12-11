@@ -15,6 +15,8 @@ Playbook retrofit (vault: `Playbook Retrofit Report`).
   Check: it arrives in Dom's inbox.
 - [ ] **A4 · Turn on GitHub secret scanning + push protection** (repo Settings → Code security).
   Dom clicks; free on public repos. Check: Settings page shows both enabled.
+  **Deferred by Dom 2026-12-11.** Claude can't do it from here (no `gh`, no token, no browser).
+  Options: Dom clicks it, or a one-day fine-grained token (this repo, Administration: write).
 
 ## Phase B · Ship v8
 - [ ] **B1 · Dom reviews v8** through `./dev.sh` on desktop and phone (branch `v8-redesign`,

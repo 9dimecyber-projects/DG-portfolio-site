@@ -17,7 +17,7 @@ branch into `main` gives an add/add conflict on that one file. Take this branch'
 contains every line of `main`'s plus the newer ones.
 
 ## Next
-1. Dom: confirm the contact form in production (A3) and turn on secret scanning (A4).
+1. Dom: confirm the contact form in production (A3). Secret scanning (A4) is deferred by Dom.
 2. Dom reviews v8 (B1), then merge and deploy (B3).
 3. Website checklist, phase C.
 
