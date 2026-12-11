@@ -1,0 +1,9 @@
+# Development-only files: never served
+.impeccable/
+PRODUCT.md
+DESIGN.md
+# Workflow scripts and agent docs: repo-only, never served (found public 2026-09-26)
+docs/
+README.md
+*.sh
+devserver.py
