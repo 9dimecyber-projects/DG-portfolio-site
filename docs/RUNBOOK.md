@@ -45,5 +45,4 @@ GitHub `9dimecyber-projects` · Vercel (Hobby) · GoDaddy (`9dimemedia.com`, exp
 · Formspree.
 
 ## Released versions
-`git tag -n1` is the source of truth. Live at the time of writing: `v6`, plus the 2026-12-11
-`.vercelignore` hotfix once deployed.
+`git tag -n1` is the source of truth. Live at the time of writing: `v7` (2026-12-11).

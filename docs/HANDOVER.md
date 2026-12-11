@@ -5,8 +5,8 @@ Where things stand. **Updated last, at the end of every session.** Imported by `
 **Last session:** 2026-12-11 · Vibe Coder Playbook retrofit (option A).
 
 ## State
-- **Live:** `v6` (2026-08-09). Internal scripts and `resume.html` are publicly served there.
-- **`main`:** v6 + scripts hotfix `ac73e5f` + `resume.html` fix `04a33f4`, **ready for Dom to deploy** (A1 + A2).
+- **Live:** `v7` (2026-12-11) = v6 + `.vercelignore` hotfix. `check-live.sh`: all green.
+- **`main`:** = `v7`, in sync with GitHub.
 - **`v8-redesign`:** the unreviewed v7/v8 redesign + Starter docs (parked here 2026-12-11; was on `main`).
 - **`playbook-retrofit`:** `v8-redesign` + the retrofit (brief, docs, CLAUDE.md, settings,
   hooks, CI). Not pushed.
@@ -17,7 +17,7 @@ branch into `main` gives an add/add conflict on that one file. Take this branch'
 contains every line of `main`'s plus the newer ones.
 
 ## Next
-1. Dom deploys the hotfix (A1 + A2), then runs `./check-live.sh`.
+1. Dom: confirm the contact form in production (A3) and turn on secret scanning (A4).
 2. Dom reviews v8 (B1), then merge and deploy (B3).
 3. Website checklist, phase C.
 
