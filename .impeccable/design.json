@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-25T23:45:00-04:00",
+  "title": "Design System: Dominique Gowens — Portfolio (9Dime Cyber)",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#ff0000",
+        "tonalRamp": [
+          "#330000",
+          "#590000",
+          "#800000",
+          "#a60000",
+          "#cc0000",
+          "#ff0000",
+          "#ff4d4d",
+          "#ffb3b3"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Hot Signal",
+        "canonical": "#ff4d4d",
+        "tonalRamp": [
+          "#330000",
+          "#590000",
+          "#800000",
+          "#a60000",
+          "#cc0000",
+          "#ff0000",
+          "#ff4d4d",
+          "#ffb3b3"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Label on Red",
+        "canonical": "#000000"
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate Hairline",
+        "canonical": "#333333",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "line-ui": {
+        "role": "neutral",
+        "displayName": "Wire Grey",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a8a8a8",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f2f2f2",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      },
+      "heading": {
+        "role": "neutral",
+        "displayName": "Heading White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#000000",
+          "#1a1a1a",
+          "#333333",
+          "#6b6b6b",
+          "#a8a8a8",
+          "#d0d0d0",
+          "#f2f2f2",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name only, as zone 00's title."
+      },
+      "headline": {
+        "displayName": "Zone Title",
+        "purpose": "Zone titles and case-study titles."
+      },
+      "title": {
+        "displayName": "Row Title",
+        "purpose": "Job titles and project names within a zone."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, 58–68ch; never below 1rem."
+      },
+      "label": {
+        "displayName": "Wide Caps Label",
+        "purpose": "Rail labels, field labels, fact terms, case-study sub-headings, tags."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Zone numbers, nav indices, topology figures, metric values; tabular."
+      }
+    },
+    "shadows": [],
+    "lines": [
+      {
+        "name": "hair",
+        "value": "1px",
+        "purpose": "The only line weight."
+      },
+      {
+        "name": "trust-boundary",
+        "value": "repeating-linear-gradient(to bottom, #ff0000 0 8px, transparent 8px 16px); width 1px; opacity 0.7",
+        "purpose": "The dashed red boundary between rail and body. Status: open decision (always-on accent vs Design Standard)."
+      },
+      {
+        "name": "focus",
+        "value": "outline: 2px solid #ff0000; outline-offset: 3px",
+        "purpose": "Keyboard focus everywhere."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "fast",
+        "value": "200ms",
+        "purpose": "The only duration. State changes only; no entrances."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1200px"
+      }
+    ],
+    "grid": {
+      "maxWidth": "1120px",
+      "pad": "1.25rem → 2rem @900",
+      "rail": "0 → 10rem @900 → 12rem @1200",
+      "gutter": "2rem → 4rem @900",
+      "boundaryX": "pad + rail + gutter / 2"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view; red fill, black label.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Get in touch</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-family:Montserrat,system-ui,sans-serif;font-size:.875rem;font-weight:600;letter-spacing:.02em;text-decoration:none;border:1px solid transparent;border-radius:6px;corner-shape:bevel;cursor:pointer;transition:background-color 200ms cubic-bezier(.2,0,0,1),border-color 200ms cubic-bezier(.2,0,0,1)}.ds-btn-primary{background:#ff0000;color:#000}.ds-btn-primary:hover{background:#ff4d4d}.ds-btn:focus-visible{outline:2px solid #ff0000;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions: résumé download, case-study links.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Download resume</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-family:Montserrat,system-ui,sans-serif;font-size:.875rem;font-weight:600;letter-spacing:.02em;text-decoration:none;background:transparent;color:#fff;border:1px solid #6b6b6b;border-radius:6px;corner-shape:bevel;transition:border-color 200ms cubic-bezier(.2,0,0,1)}.ds-btn-ghost:hover{border-color:#fff}.ds-btn-ghost:focus-visible{outline:2px solid #ff0000;outline-offset:3px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field with caps label; Carbon well inside the Steel ingress.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;font-family:Montserrat,system-ui,sans-serif;background:#1a1a1a;padding:24px}.ds-field span{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#f2f2f2}.ds-field input{font:inherit;min-height:48px;padding:12px 16px;border:1px solid #6b6b6b;border-radius:6px;corner-shape:bevel;background:#000;color:#f2f2f2;transition:border-color 200ms cubic-bezier(.2,0,0,1)}.ds-field input:hover{border-color:#a8a8a8}.ds-field input:focus-visible{border-color:#ff0000;outline:2px solid #ff0000;outline-offset:2px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Zone-index nav: numbered links, red number on hover/current, framed Contact.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><span>01</span>About</a><a href=\"#\" aria-current=\"true\"><span>02</span>Projects</a><a href=\"#\"><span>03</span>Experience</a><a href=\"#\" class=\"ds-nav-cta\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;background:#000;border-bottom:1px solid #333;padding:12px 16px;font-family:Montserrat,system-ui,sans-serif}.ds-nav a{display:flex;align-items:baseline;gap:8px;min-height:44px;align-items:center;color:#a8a8a8;text-decoration:none;font-size:.875rem;font-weight:500;transition:color 200ms cubic-bezier(.2,0,0,1)}.ds-nav a span{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:.75rem;font-variant-numeric:tabular-nums;color:#a8a8a8;transition:color 200ms}.ds-nav a:hover,.ds-nav a[aria-current]{color:#fff}.ds-nav a:hover span,.ds-nav a[aria-current] span{color:#ff0000}.ds-nav a:focus-visible{outline:2px solid #ff0000;outline-offset:3px}.ds-nav .ds-nav-cta{color:#fff;font-weight:600;min-height:40px;padding:0 16px;border:1px solid #6b6b6b;border-radius:6px;corner-shape:bevel}.ds-nav .ds-nav-cta:hover{border-color:#fff}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Caps label in a hairline chamfered frame; current brightens the frame, never red.",
+      "html": "<span class=\"ds-tag\">Remote</span> <span class=\"ds-tag ds-tag-current\">Current</span>",
+      "css": ".ds-tag{display:inline-block;font-family:Montserrat,system-ui,sans-serif;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#f2f2f2;padding:0 8px;border:1px solid #6b6b6b;border-radius:6px;corner-shape:bevel}.ds-tag-current{border-color:#f2f2f2}"
+    },
+    {
+      "name": "Skill Chip",
+      "kind": "chip",
+      "refersTo": "skill-chip",
+      "description": "Wrapping skill list in quieter slate frames.",
+      "html": "<ul class=\"ds-chips\"><li>Vulnerability management</li><li>Incident response</li><li>Conditional Access</li></ul>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;font-family:Montserrat,system-ui,sans-serif}.ds-chips li{font-size:.875rem;color:#f2f2f2;padding:4px 12px;border:1px solid #333;border-radius:6px;corner-shape:bevel}"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "custom",
+      "description": "Drawn SVG mark plus a word; done in ink, in-progress dashed and muted.",
+      "html": "<p class=\"ds-status\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\"/></svg>Certified</p><p class=\"ds-status ds-status-wip\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.5\"/></svg>In progress</p>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:8px;margin:0 16px 0 0;font-family:Montserrat,system-ui,sans-serif;font-size:.875rem;font-weight:600;color:#f2f2f2}.ds-status svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:miter}.ds-status-wip{color:#a8a8a8}.ds-status-wip svg{stroke-dasharray:2.4 2.2}"
+    },
+    {
+      "name": "Zone Head",
+      "kind": "custom",
+      "description": "Signature unit: rail number, diamond node on the dashed boundary, display title. Active zone fills its node red.",
+      "html": "<div class=\"ds-zone\"><div class=\"ds-zone-head\"><span class=\"ds-zone-id\">03</span><span class=\"ds-zone-node\"></span><h2>Experience</h2></div><div class=\"ds-zone-head ds-active\"><span class=\"ds-zone-id\">04</span><span class=\"ds-zone-node\"></span><h2>Skills</h2></div></div>",
+      "css": ".ds-zone{position:relative;background:#000;padding:24px 16px}.ds-zone::before{content:'';position:absolute;top:0;bottom:0;left:calc(16px + 5rem + 2rem);width:1px;background:repeating-linear-gradient(to bottom,#ff0000 0 8px,transparent 8px 16px);opacity:.7}.ds-zone-head{position:relative;display:grid;grid-template-columns:5rem 1fr;column-gap:4rem;align-items:baseline;margin-bottom:24px}.ds-zone-id{justify-self:end;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:1.25rem;color:#a8a8a8;font-variant-numeric:tabular-nums;transition:color 200ms}.ds-zone-head h2{margin:0;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:2rem;line-height:1.1;color:#fff}.ds-zone-node{position:absolute;left:calc(5rem + 2rem);top:.62em;width:11px;height:11px;margin-left:-5px;background:#000;border:1px solid #6b6b6b;transform:rotate(45deg);transition:background-color 200ms,border-color 200ms}.ds-zone-head:hover .ds-zone-node{border-color:#ff0000}.ds-active .ds-zone-node{background:#ff0000;border-color:#ff0000}.ds-active .ds-zone-id{color:#ff0000}"
+    },
+    {
+      "name": "Metrics Sheet",
+      "kind": "custom",
+      "description": "Case-study results as a spec sheet between slate hairlines.",
+      "html": "<div class=\"ds-metrics\"><div class=\"ds-metric\"><span>Lighthouse</span><strong>100 / 100 / 100 / 100</strong></div><div class=\"ds-metric\"><span>securityheaders.com</span><strong>A</strong></div></div>",
+      "css": ".ds-metrics{display:grid;border-top:1px solid #333;font-family:Montserrat,system-ui,sans-serif;background:#000}.ds-metric{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #333}.ds-metric span{color:#a8a8a8;font-size:.875rem}.ds-metric strong{font-family:'Chakra Petch',sans-serif;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Network Diagram",
+    "overview": "**Creative North Star: \"The Network Diagram\"**\n\nThe page is drawn as the engineer's own network diagram. A narrow metadata rail on the left and the content column on the right are split by one dashed red trust boundary. Every section is a numbered zone (00 to 06) that hangs off that boundary by a small rotated-square node, and the zone being read fills its node red. The hero is zone 00, the core: the name is the node the boundary starts from. The same grammar carries to the case-study page, where the page is one zone and each case study sits beneath it as a hairline-ruled block.\n\nThe world is black, precise and quiet. Carbon ground, near-white ink, grey hairlines at a single 1px weight, and one saturated red that means \"this is the active thing\". Two faces with separate jobs: Chakra Petch, whose 45° chamfers echo the 9DIME wordmark, for the name, zone titles and numerals; Montserrat for everything read, and for wide-tracked caps labels that repeat the \"C Y B E R\" move in the logo. Corners are chamfered where the browser supports `corner-shape: bevel` and square elsewhere; nothing is ever rounded. Motion is state change only (200ms); nothing enters.\n\nConfirmed rejections, from the build and PRODUCT.md: a centred dark hero, a card grid, neon-terminal \"hacker\" styling, frosted-glass headers, entrance animations, and colour as the only carrier of status.",
+    "keyCharacteristics": [
+      "Rail | boundary | body: a three-part grid every zone is built from.",
+      "One dashed red trust boundary, one line weight (1px), one accent.",
+      "Numbered zones with diamond nodes; scroll position lights the current node.",
+      "Chamfered, never rounded.",
+      "Status is a drawn mark plus a word, never colour alone.",
+      "Flat: depth comes from one tonal lift (Steel) for the Contact ingress, not shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Job Rule",
+        "body": "Red marks the active thing: the trust boundary, the zone being read, the primary action, focus. Tags, badges, status marks and headings are never red; \"current\" is shown with a brighter frame (`ink` instead of `line-ui`), not a hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Label Rule",
+        "body": "Anything filled red carries a black label. Never put white or ink text on `accent`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slate Is Not Text Rule",
+        "body": "`slate` draws lines. It never colours a glyph a reader must read.",
+        "section": "colors"
+      },
+      {
+        "name": "The Named-Or-Counted Rule",
+        "body": "Chakra Petch appears only on the name, zone and case-study titles, and numerals. Everything that is read in sentences is Montserrat.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide Caps Rule",
+        "body": "Uppercase text is always Montserrat 600 at 0.75–0.875rem with 0.12em or more tracking, and it labels something that has content under or beside it. It never sits above a heading as an introduction.",
+        "section": "typography"
+      },
+      {
+        "name": "The Boundary Arithmetic Rule",
+        "body": "The boundary's x position is always `pad + rail + gutter / 2`. Anything that attaches to it (zone nodes, topology marks, the topology link) derives its position from those same three variables, never from a magic number.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "Steel is the only raised surface, and it marks the ingress, the point where outside traffic crosses the boundary. Do not introduce a second surface tone or any shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Every line is 1px (`--hair`). Emphasis comes from line colour (slate, then wire grey, then ink), never from thickness. The single exception is the 2px focus outline.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** build every new section as a numbered zone: number in the rail, diamond node on the boundary, Chakra Petch title in the body.",
+      "**Do** keep red to the active thing: the boundary, the zone being read, the primary action, focus.",
+      "**Do** put black text on red (5.25:1), never white (4.00:1).",
+      "**Do** draw every line at 1px and pick its colour from slate (structure), wire grey (UI edges) or ink (current).",
+      "**Do** chamfer corners with `corner-shape: bevel` and let unsupported browsers fall back to square.",
+      "**Do** carry status as a drawn mark plus a word.",
+      "**Do** keep motion to 200ms state changes on `cubic-bezier(0.2, 0, 0, 1)`, and honour `prefers-reduced-motion`.",
+      "**Do** self-host every font and image; the CSP allows this origin only."
+    ],
+    "donts": [
+      "**Don't** round a corner.",
+      "**Don't** add a shadow, a gradient fill, frosted glass or a second raised surface.",
+      "**Don't** colour tags, badges, headings or status red.",
+      "**Don't** use slate (1.66:1) for any text.",
+      "**Don't** add entrance, reveal or stagger animations.",
+      "**Don't** put a caps label above a heading as an introduction; labels sit beside or on their content.",
+      "**Don't** set prose below 1rem, or use Chakra Petch for running text.",
+      "**Don't** lay proof out as a card grid or centre the hero."
+    ],
+    "openDecisions": [
+      {
+        "name": "Always-on trust boundary vs the Design Standard",
+        "status": "awaiting Dom",
+        "body": "The dashed red boundary is visible at rest down the full page (0.7 opacity). The vault's Design Standard reserves the accent for interaction and active state only. Not ruled either way. Until Dom decides, do not extend always-on red to any new element, and do not remove or dim the boundary."
+      }
+    ]
+  }
+}

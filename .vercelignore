@@ -7,5 +7,9 @@ docs/
 README.md
 *.sh
 devserver.py
+# Claude Code + CI config: repo-only, never served (added 2026-12-11)
+CLAUDE.md
+.claude/
+.github/
 # Source for assets/resume.pdf: not a page, and its inline <style> is CSP-blocked (found 2026-12-11)
 resume.html

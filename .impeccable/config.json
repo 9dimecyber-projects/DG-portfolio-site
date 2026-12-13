@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "primary font: montserrat",
+        "createdAt": "2026-09-26T03:20:51.714Z",
+        "reason": "Claude: brand commitment in PRODUCT.md, 9Dime Cyber kit pins Montserrat as its supporting typeface"
+      },
+      {
+        "rule": "overused-font",
+        "value": "font-family: \"montserrat",
+        "createdAt": "2026-09-26T03:20:51.735Z",
+        "reason": "Claude: brand commitment in PRODUCT.md, 9Dime Cyber kit pins Montserrat"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-09-26T03:29:23.501Z",
+        "reason": "Claude: brand commitment in PRODUCT.md, 9Dime Cyber brand kit pins Montserrat as its supporting typeface"
+      }
+    ]
+  }
+}

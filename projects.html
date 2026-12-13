@@ -14,7 +14,10 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.9dimemedia.com/projects.html">
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/chakra-petch-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +27,7 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a href="index.html" class="nav__brand" aria-label="Home">
-        <img src="assets/logo.png" alt="9Dime Media" width="748" height="153">
+        <img src="assets/logo.png" alt="9Dime Cyber" width="429" height="60">
       </a>
 
       <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
@@ -44,10 +47,10 @@
   </header>
 
   <main id="main">
-    <section class="section">
-      <div class="container">
-
-        <h2 class="section__title">Projects</h2>
+    <div class="container">
+     <section class="page" aria-labelledby="projects-title">
+      <h1 class="page__title" id="projects-title">Projects</h1>
+      <div class="page__body">
         <p class="page-intro">
           Things I've built end to end &mdash; scoped, secured, deployed and maintained.
           Written up as case studies rather than screenshots, because the decisions and the
@@ -57,18 +60,18 @@
         <!-- ============ PROJECT: PORTFOLIO SITE ============ -->
         <article class="project">
           <div class="project__head">
-            <div class="project__badges">
+            <h2 class="project__title">Portfolio Site</h2>
+            <div class="project__badges project__badges--below">
               <span class="badge badge--live">Live</span>
               <span class="badge badge--year">2026</span>
             </div>
-            <h3 class="project__title">Portfolio Site</h3>
             <p class="project__tagline">
               This site. A statically generated professional presence, built from scratch
               and hardened to a defined security standard.
             </p>
 
             <div class="project__links">
-              <a class="btn btn--primary" href="https://portfolio.9dimemedia.com">View live</a>
+              <a class="btn btn--ghost" href="https://portfolio.9dimemedia.com">View live</a>
               <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/DG-portfolio-site" rel="noopener" target="_blank">Source on GitHub</a>
             </div>
           </div>
@@ -193,11 +196,11 @@
         <!-- ============ PROJECT: PERSONAL KNOWLEDGE VAULT ============ -->
         <article class="project" id="vault">
           <div class="project__head">
-            <div class="project__badges">
+            <h2 class="project__title">Personal Knowledge Vault</h2>
+            <div class="project__badges project__badges--below">
               <span class="badge badge--use">In daily use</span>
               <span class="badge badge--year">2026</span>
             </div>
-            <h3 class="project__title">Personal Knowledge Vault</h3>
             <p class="project__tagline">
               A second brain an AI agent runs with me. Plain markdown files, a written
               operating specification the agent is held to, and an audit trail of every
@@ -206,7 +209,7 @@
             </p>
 
             <div class="project__links">
-              <a class="btn btn--primary" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">Get the starter kit</a>
+              <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">Get the starter kit</a>
               <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/second-brain-starter/blob/main/BOOTSTRAP.md" rel="noopener" target="_blank">The bootstrap prompt</a>
             </div>
           </div>
@@ -435,7 +438,7 @@
               interview is what makes it yours. Expect about 45 minutes, most of it talking.
             </p>
             <div class="project__links">
-              <a class="btn btn--primary" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">second-brain-starter on GitHub</a>
+              <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">second-brain-starter on GitHub</a>
             </div>
           </div>
 
@@ -457,8 +460,9 @@
           <a href="index.html#contact">Get in touch</a> if you'd like to talk about any of it.
         </p>
 
-      </div>
-    </section>
+      </div><!-- /.page__body -->
+     </section>
+    </div><!-- /.container -->
   </main>
 
   <footer class="site-footer">
