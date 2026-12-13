@@ -123,6 +123,9 @@ components:
 > ≥1100px: full-bleed behind the text, nodes placed right of `.hero__text`; below: a 300px banner
 > above the name, max 640px wide. Still frame under reduced motion; paused off screen or in a
 > hidden tab. Decorative (`aria-hidden`). The headshot moved to the About rail.
+> Busier pass (2026-12-13): more traffic; wide screens add Internet → Firewall · IDS/IPS (drops
+> ~30%, small ring) → core, DNS · DHCP on AD, Backup & DR replicating on-prem → Azure, and
+> vulnerability scans probing endpoints + AWS; a red-outlined DLP tag on the core → M365 link.
 
 # Design System: Dominique Gowens — Portfolio (9Dime Cyber)
 

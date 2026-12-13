@@ -147,6 +147,10 @@ document.addEventListener("DOMContentLoaded", function () {
          refused at the core (a white ring pulses out).
        · Defender guards the endpoints, and everything logs (grey dashed
          links) to Sentinel, the SIEM.
+       · Wide screens add: internet traffic through a firewall / IDS-IPS
+         that drops some of it, DNS/DHCP on the AD side, backups replicating
+         to Azure, vulnerability scans probing endpoints and AWS, and the
+         M365 services behind it. Every label is from the résumé.
 
      Why a canvas and not SVG + CSS animation: dozens of packets moving every
      frame is cheaper to paint on one canvas than as many DOM elements.
@@ -178,11 +182,17 @@ document.addEventListener("DOMContentLoaded", function () {
       azure:     { u: 0.95, v: 0.50, d: 1.0, label: "Azure" },
       aws:       { u: 0.80, v: 0.86, d: 0.7, label: "AWS" },
       sentinel:  { u: 0.60, v: 0.97, d: 0.6, label: "Sentinel SIEM" },
-      /* satellites: services behind M365 and Azure (wide screens only) */
-      exchange:   { u: 0.58, v: -0.02, d: 1.1, label: "Exchange Online", sat: true },
-      sharepoint: { u: 0.96, v: -0.04, d: 1.2, label: "SharePoint", sat: true },
-      teams:      { u: 1.04, v: 0.26, d: 1.2, label: "Teams", sat: true },
-      vdi:        { u: 1.04, v: 0.70, d: 1.1, label: "Azure VDI", sat: true }
+      /* wide screens only (wideOnly): the banner on phones has no room */
+      internet:   { u: -0.05, v: 0.64, d: 1.2, label: "Internet", wideOnly: true },
+      firewall:   { u: 0.17, v: 0.64, d: 0.6, label: "Firewall \u00b7 IDS/IPS", wideOnly: true },
+      dns:        { u: 0.06, v: 0.04, d: 1.1, label: "DNS \u00b7 DHCP", wideOnly: true, sat: true },
+      backup:     { u: 0.66, v: 0.39, d: 0.9, label: "Backup & DR", wideOnly: true, sat: true },
+      vuln:       { u: 0.50, v: 0.79, d: 0.9, label: "Vulnerability scans", wideOnly: true, sat: true },
+      /* satellites: services behind M365 and Azure */
+      exchange:   { u: 0.58, v: -0.02, d: 1.1, label: "Exchange Online", wideOnly: true, sat: true },
+      sharepoint: { u: 0.96, v: -0.04, d: 1.2, label: "SharePoint", wideOnly: true, sat: true },
+      teams:      { u: 1.04, v: 0.26, d: 1.2, label: "Teams", wideOnly: true, sat: true },
+      vdi:        { u: 1.04, v: 0.70, d: 1.1, label: "Azure VDI", wideOnly: true, sat: true }
     };
     const links = [
       ["users", "core", "access"], ["endpoints", "core", "access"], ["onprem", "core", "access"],
@@ -191,17 +201,25 @@ document.addEventListener("DOMContentLoaded", function () {
       ["m365", "sentinel", "log"], ["azure", "sentinel", "log"],
       ["aws", "sentinel", "log"], ["defender", "sentinel", "log"],
       ["m365", "exchange", "sat"], ["m365", "sharepoint", "sat"], ["m365", "teams", "sat"],
-      ["azure", "vdi", "sat"]
+      ["azure", "vdi", "sat"],
+      ["internet", "firewall", "access"], ["firewall", "core", "access"],
+      ["onprem", "dns", "sat"], ["onprem", "backup", "sat"], ["backup", "azure", "sat"],
+      ["vuln", "endpoints", "probe"], ["vuln", "aws", "probe"]
     ];
-    const SPEED = { access: 150, guard: 110, log: 85, sat: 95 };   /* pixels per second */
-    const COLOUR = { access: "255,0,0", guard: "255,255,255", log: "179,179,179", sat: "255,255,255" };
+    const SPEED = { access: 155, guard: 110, log: 90, sat: 95, probe: 170 };   /* pixels per second */
+    const COLOUR = { access: "255,0,0", guard: "255,255,255", log: "179,179,179",
+                     sat: "255,255,255", probe: "255,255,255" };
+
+    /* hidden on phones if either end is a wide-only node */
+    function shown(link) { return wide || (!nodes[link[0]].wideOnly && !nodes[link[1]].wideOnly); }
 
     let W = 0, H = 0, dpr = 1, wide = false, coreR = 30;
     let grid = null;
     const packets = [];
     const pulses = [];
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let spinAngle = 0, untilAccess = 0, untilLog = 0;
+    let spinAngle = 0, untilAccess = 0, untilLog = 0, untilInternet = 0,
+        untilProbe = 0.6, untilBackup = 1, untilDns = 0.5;
 
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
@@ -222,7 +240,7 @@ document.addEventListener("DOMContentLoaded", function () {
       let x0 = (W - span) / 2, x1 = x0 + span, y0 = 28, y1 = H - 44;
       if (wide && textBox) {
         const t = textBox.getBoundingClientRect();
-        x0 = t.right - box.left + 88;
+        x0 = t.right - box.left + 72;
         x1 = Math.min(W - 120, x0 + 600);
         y0 = H * 0.14; y1 = H * 0.86;
       }
@@ -263,7 +281,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function seed() {
       packets.length = 0;
       links.forEach(function (link, i) {
-        if (link[2] === "sat" && !wide) { return; }
+        if (!shown(link)) { return; }
       send(link[0], link[1], link[2], (i * 0.37) % 1);
       });
     }
@@ -275,26 +293,52 @@ document.addEventListener("DOMContentLoaded", function () {
         send("m365", pick(["exchange", "sharepoint", "teams"]), "sat");
       }
       if (wide && p.to === "azure" && Math.random() < 0.4) { send("azure", "vdi", "sat"); }
+      if (p.to === "backup") { send("backup", "azure", "sat"); return; }
+      /* The firewall drops some inbound traffic: a small ring flashes */
+      if (p.to === "firewall") {
+        if (Math.random() < 0.3) { pulses.push({ node: node, life: 1, r0: 8, r1: 30 }); }
+        else { send("firewall", "core", "access"); }
+        return;
+      }
       if (p.to !== "core") { return; }
       /* Some sign-ins are refused at the core: the ring pulses out */
       if (p.from !== "onprem" && Math.random() < 0.16) {
-        pulses.push({ node: node, life: 1 });
+        pulses.push({ node: node, life: 1, r0: coreR * 1.2, r1: coreR * 2.8 });
         return;
       }
       send("core", p.from === "onprem" ? pick(["m365", "azure"]) : pick(["m365", "azure", "aws"]), "access");
     }
 
     function update(dt) {
-      untilAccess -= dt; untilLog -= dt;
+      untilAccess -= dt; untilLog -= dt; untilInternet -= dt;
+      untilProbe -= dt; untilBackup -= dt; untilDns -= dt;
       if (untilAccess <= 0) {
-        untilAccess = 0.28 + Math.random() * 0.32;
+        untilAccess = 0.16 + Math.random() * 0.22;
         send(pick(["users", "users", "endpoints", "onprem"]), "core", "access");
       }
       if (untilLog <= 0) {
-        untilLog = 0.45 + Math.random() * 0.5;
-        send(pick(["m365", "azure", "aws", "defender"]), "sentinel", "log");
+        untilLog = 0.26 + Math.random() * 0.34;
+        send(pick(["m365", "azure", "aws", "defender", "core"]), "sentinel", "log");
       }
-      if (Math.random() < dt * 0.5) { send("defender", "endpoints", "guard"); }
+      if (Math.random() < dt * 0.9) { send("defender", "endpoints", "guard"); }
+      if (wide) {
+        if (untilInternet <= 0) {
+          untilInternet = 0.35 + Math.random() * 0.4;
+          send("internet", "firewall", "access");
+        }
+        if (untilProbe <= 0) {          /* a scan sweeps both targets at once */
+          untilProbe = 0.9 + Math.random() * 0.8;
+          send("vuln", "endpoints", "probe"); send("vuln", "aws", "probe");
+        }
+        if (untilBackup <= 0) {
+          untilBackup = 1.2 + Math.random() * 1.0;
+          send("onprem", "backup", "sat");
+        }
+        if (untilDns <= 0) {
+          untilDns = 0.7 + Math.random() * 0.7;
+          if (Math.random() < 0.5) { send("onprem", "dns", "sat"); } else { send("dns", "onprem", "sat"); }
+        }
+      }
 
       for (let i = packets.length - 1; i >= 0; i--) {
         const p = packets[i], a = nodes[p.from], b = nodes[p.to];
@@ -389,6 +433,37 @@ document.addEventListener("DOMContentLoaded", function () {
       ctx.fillText(n.label, lx, ly);
     }
 
+    function tag(text, a, b, t) {
+      const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+      ctx.font = "600 10px Montserrat, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const w = ctx.measureText(text).width + 10;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(x - w / 2, y - 8, w, 16);
+      ctx.strokeStyle = "rgba(255,0,0,0.8)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x - w / 2 + 0.5, y - 7.5, w - 1, 15);
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillText(text, x, y + 0.5);
+    }
+
+    /* The firewall: a small brick wall over its node */
+    function drawFirewall(n) {
+      const w = 22, h = 16, x = n.x - w / 2, y = n.y - h / 2;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = n.flash > 0.05 ? "rgba(255,255,255,0.95)" : "rgba(255,0,0,0.85)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      ctx.beginPath();
+      ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2);
+      ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h / 2);
+      ctx.moveTo(x + w / 4, y + h / 2); ctx.lineTo(x + w / 4, y + h);
+      ctx.moveTo(x + w * 3 / 4, y + h / 2); ctx.lineTo(x + w * 3 / 4, y + h);
+      ctx.stroke();
+    }
+
     function draw() {
       if (!W || !H) { return; }
       Object.keys(nodes).forEach(function (key) {
@@ -404,11 +479,12 @@ document.addEventListener("DOMContentLoaded", function () {
       /* links */
       ctx.lineWidth = 1;
       links.forEach(function (link) {
-        if (link[2] === "sat" && !wide) { return; }
+        if (!shown(link)) { return; }
         const a = nodes[link[0]], b = nodes[link[1]];
-        ctx.setLineDash(link[2] === "log" ? [3, 5] : []);
+        ctx.setLineDash(link[2] === "log" ? [3, 5] : link[2] === "probe" ? [2, 4] : []);
         ctx.strokeStyle = link[2] === "log" ? "rgba(255,255,255,0.14)"
-                        : link[2] === "sat" ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.24)";
+                        : (link[2] === "sat" || link[2] === "probe") ? "rgba(255,255,255,0.12)"
+                        : "rgba(255,255,255,0.24)";
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       });
       ctx.setLineDash([]);
@@ -433,7 +509,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       /* refused sign-ins: a white ring expanding off the core */
       pulses.forEach(function (pulse) {
-        const r = coreR * (1.2 + (1 - pulse.life) * 1.6);
+        const r = pulse.r0 + (pulse.r1 - pulse.r0) * (1 - pulse.life);
         ctx.strokeStyle = "rgba(255,255,255," + (pulse.life * 0.6).toFixed(3) + ")";
         ctx.lineWidth = 1.25;
         ctx.beginPath(); ctx.arc(pulse.node.x, pulse.node.y, r, 0, TAU); ctx.stroke();
@@ -442,7 +518,7 @@ document.addEventListener("DOMContentLoaded", function () {
       /* nodes */
       Object.keys(nodes).forEach(function (key) {
         const n = nodes[key];
-        if (key === "core" || (n.sat && !wide)) { return; }
+        if (key === "core" || (n.wideOnly && !wide)) { return; }
         const size = n.sat ? 6 : 10;
         if (n.flash > 0.05) {
           ctx.fillStyle = "rgba(255,0,0," + (n.flash * 0.35).toFixed(3) + ")";
@@ -453,8 +529,12 @@ document.addEventListener("DOMContentLoaded", function () {
         ctx.strokeStyle = n.flash > 0.05 ? "rgba(255,255,255,0.95)" : "rgba(160,160,160,0.9)";
         ctx.lineWidth = 1;
         ctx.strokeRect(n.x - size / 2 + 0.5, n.y - size / 2 + 0.5, size - 1, size - 1);
-        label(n, n.sat ? 9 : 12);
+        label(n, n.sat ? 9 : key === "firewall" ? 15 : 12);
       });
+
+      /* a DLP policy tag riding the link into Microsoft 365 */
+      tag("DLP", nodes.core, nodes.m365, 0.55);
+      if (wide) { drawFirewall(nodes.firewall); }
 
       drawCore(nodes.core);
       label(nodes.core, coreR * 1.45 + 10);
