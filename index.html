@@ -88,6 +88,43 @@
 
   <main id="main">
 
+    <!-- ============ HERO ============
+         Full-bleed. The canvas behind the text is a live map of the kind of
+         estate Dominique secures: users, endpoints and on-prem AD routed
+         through a conditional-access core to Microsoft 365, Azure and AWS,
+         with Defender and Sentinel collecting the logs. script.js draws it.
+         It's decorative (aria-hidden): every fact it hints at is in the text. -->
+    <section class="hero" id="top" aria-labelledby="top-title">
+      <canvas class="hero__map" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero__title" id="top-title">Dominique Gowens</h1>
+          <p class="hero__subtitle">Security &amp; Cloud Engineer</p>
+          <p class="hero__meta">Charlotte, NC &middot; Remote</p>
+
+          <p class="hero__lede">
+            Thirteen years building and securing enterprise environments. Currently leading
+            security engineering at the National Institute of Building Sciences &mdash;
+            vulnerability management, incident response, and cloud security architecture
+            across hybrid AWS, Microsoft&nbsp;365 and on&#8209;premises estates.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Get in touch</a>
+            <!-- Generated from resume.html by ./build-resume.sh -->
+            <a class="btn btn--ghost" href="assets/resume.pdf" download>Download resume</a>
+          </div>
+
+          <!-- Proof row: the three facts a recruiter should leave with -->
+          <ul class="proof" aria-label="At a glance">
+            <li><strong>13</strong><span>years in IT</span></li>
+            <li><strong>10,000+</strong><span>users migrated to Microsoft&nbsp;365</span></li>
+            <li><strong>Hybrid</strong><span>AWS &middot; M365 &middot; on&#8209;prem</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!--
       ============ LAYOUT ============
       Each section is a plain block with a hairline above it. Inside, a
@@ -97,53 +134,20 @@
     -->
     <div class="container">
 
-      <!-- ============ HERO ============ -->
-      <section class="hero" id="top" aria-labelledby="top-title">
-        <div class="hero__grid">
-          <div class="hero__text">
-            <h1 class="hero__title" id="top-title">Dominique Gowens</h1>
-            <p class="hero__subtitle">Security &amp; Cloud Engineer</p>
-            <p class="hero__meta">Charlotte, NC &middot; Remote</p>
-
-            <p class="hero__lede">
-              Thirteen years building and securing enterprise environments. Currently leading
-              security engineering at the National Institute of Building Sciences &mdash;
-              vulnerability management, incident response, and cloud security architecture
-              across hybrid AWS, Microsoft&nbsp;365 and on&#8209;premises estates.
-            </p>
-
-            <div class="hero__actions">
-              <a class="btn btn--primary" href="#contact">Get in touch</a>
-              <!-- Generated from resume.html by ./build-resume.sh -->
-              <a class="btn btn--ghost" href="assets/resume.pdf" download>Download resume</a>
-            </div>
-          </div>
-
-          <!--
-            width/height reserve the correct space before the image downloads,
-            so the page doesn't jump as it loads.
-            Metadata was stripped from this JPEG before committing.
-          -->
-          <figure class="hero__photo">
-            <img src="assets/dominique.jpg" alt="Dominique Gowens"
-                 width="600" height="900"
-                 fetchpriority="high" decoding="async">
-          </figure>
-        </div>
-
-        <!-- Proof row: the three facts a recruiter should leave with -->
-        <ul class="proof" aria-label="At a glance">
-          <li><strong>13</strong><span>years in IT</span></li>
-          <li><strong>10,000+</strong><span>users migrated to Microsoft&nbsp;365</span></li>
-          <li><strong>Hybrid</strong><span>AWS &middot; M365 &middot; on&#8209;prem</span></li>
-        </ul>
-      </section>
-
       <!-- ============ ABOUT ============ -->
       <section class="section" id="about" aria-labelledby="about-title">
         <h2 class="section__title" id="about-title">About</h2>
         <div class="row">
-          <div class="row__rail"></div>
+          <!--
+            width/height reserve the correct space before the image downloads,
+            so the page doesn't jump as it loads. loading="lazy": it's below
+            the fold now, so it waits until the visitor scrolls near it.
+            Metadata was stripped from this JPEG before committing.
+          -->
+          <figure class="row__rail about__photo">
+            <img src="assets/dominique.jpg" alt="Dominique Gowens"
+                 width="600" height="900" loading="lazy" decoding="async">
+          </figure>
           <div class="row__body prose">
             <p>
               I started in cloud and identity engineering &mdash; Microsoft Azure, Microsoft&nbsp;365,

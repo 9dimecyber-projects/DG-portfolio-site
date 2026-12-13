@@ -139,6 +139,381 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  /* ---------- 5. HERO NETWORK MAP ----------
+     A live diagram of a hybrid estate, drawn on a <canvas>:
+       · Users, endpoints and on-prem AD send traffic (red packets) into a
+         conditional-access + MFA core.
+       · Most of it is passed on to Microsoft 365, Azure or AWS; some is
+         refused at the core (a white ring pulses out).
+       · Defender guards the endpoints, and everything logs (grey dashed
+         links) to Sentinel, the SIEM.
+
+     Why a canvas and not SVG + CSS animation: dozens of packets moving every
+     frame is cheaper to paint on one canvas than as many DOM elements.
+
+     Good-citizen rules it follows:
+       · prefers-reduced-motion → one still frame, no animation
+       · stops when the hero is scrolled off screen or the tab is hidden
+       · decorative only (aria-hidden in the HTML); the facts are in the text
+       · no libraries, no inline styles: it only sets the canvas's pixel size */
+  const mapCanvas = document.querySelector(".hero__map");
+  if (mapCanvas && mapCanvas.getContext) { startNetworkMap(mapCanvas); }
+
+  function startNetworkMap(canvas) {
+    const ctx = canvas.getContext("2d");
+    const hero = canvas.parentElement;
+    const textBox = hero.querySelector(".hero__text");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const TAU = Math.PI * 2;
+
+    /* u, v = position inside the drawing area, 0 to 1.
+       d    = parallax depth: how far it drifts with the pointer. */
+    const nodes = {
+      core:      { u: 0.44, v: 0.50, d: 0.3, label: "Conditional access · MFA" },
+      users:     { u: 0.06, v: 0.30, d: 1.0, label: "Users" },
+      endpoints: { u: 0.10, v: 0.78, d: 0.8, label: "Endpoints" },
+      onprem:    { u: 0.28, v: 0.08, d: 0.7, label: "On‑prem AD" },
+      defender:  { u: 0.28, v: 0.94, d: 0.9, label: "Defender" },
+      m365:      { u: 0.78, v: 0.14, d: 0.8, label: "Microsoft 365" },
+      azure:     { u: 0.95, v: 0.50, d: 1.0, label: "Azure" },
+      aws:       { u: 0.80, v: 0.86, d: 0.7, label: "AWS" },
+      sentinel:  { u: 0.60, v: 0.97, d: 0.6, label: "Sentinel SIEM" },
+      /* satellites: services behind M365 and Azure (wide screens only) */
+      exchange:   { u: 0.58, v: -0.02, d: 1.1, label: "Exchange Online", sat: true },
+      sharepoint: { u: 0.96, v: -0.04, d: 1.2, label: "SharePoint", sat: true },
+      teams:      { u: 1.04, v: 0.26, d: 1.2, label: "Teams", sat: true },
+      vdi:        { u: 1.04, v: 0.70, d: 1.1, label: "Azure VDI", sat: true }
+    };
+    const links = [
+      ["users", "core", "access"], ["endpoints", "core", "access"], ["onprem", "core", "access"],
+      ["core", "m365", "access"], ["core", "azure", "access"], ["core", "aws", "access"],
+      ["defender", "endpoints", "guard"],
+      ["m365", "sentinel", "log"], ["azure", "sentinel", "log"],
+      ["aws", "sentinel", "log"], ["defender", "sentinel", "log"],
+      ["m365", "exchange", "sat"], ["m365", "sharepoint", "sat"], ["m365", "teams", "sat"],
+      ["azure", "vdi", "sat"]
+    ];
+    const SPEED = { access: 150, guard: 110, log: 85, sat: 95 };   /* pixels per second */
+    const COLOUR = { access: "255,0,0", guard: "255,255,255", log: "179,179,179", sat: "255,255,255" };
+
+    let W = 0, H = 0, dpr = 1, wide = false, coreR = 30;
+    let grid = null;
+    const packets = [];
+    const pulses = [];
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    let spinAngle = 0, untilAccess = 0, untilLog = 0;
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    /* Fit the drawing to the canvas. On wide screens the CSS makes the canvas
+       fill the hero behind the text, so the nodes go in the space to the
+       right of the text; on phones the canvas is a banner, so they use it all. */
+    function layout() {
+      const box = canvas.getBoundingClientRect();
+      W = box.width; H = box.height;
+      if (!W || !H) { return; }
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+
+      wide = window.getComputedStyle(canvas).position === "absolute";
+      /* banner: at most 640px wide, centred, so tablets don't stretch it flat */
+      const span = Math.min(W - 64, 640);
+      let x0 = (W - span) / 2, x1 = x0 + span, y0 = 28, y1 = H - 44;
+      if (wide && textBox) {
+        const t = textBox.getBoundingClientRect();
+        x0 = t.right - box.left + 88;
+        x1 = Math.min(W - 120, x0 + 600);
+        y0 = H * 0.14; y1 = H * 0.86;
+      }
+      Object.keys(nodes).forEach(function (key) {
+        const n = nodes[key];
+        n.bx = x0 + n.u * (x1 - x0);
+        n.by = y0 + n.v * (y1 - y0);
+        n.x = n.bx; n.y = n.by;
+        n.flash = n.flash || 0;
+      });
+      coreR = Math.max(22, Math.min(40, (y1 - y0) * 0.075));
+      buildGrid(Math.max(x1 - x0, y1 - y0));
+    }
+
+    /* The dotted background is drawn once into an off-screen canvas and
+       copied each frame: far cheaper than thousands of dots every frame. */
+    function buildGrid(reach) {
+      grid = document.createElement("canvas");
+      grid.width = canvas.width; grid.height = canvas.height;
+      const g = grid.getContext("2d");
+      g.scale(dpr, dpr);
+      const step = 26, cx = nodes.core.bx, cy = nodes.core.by;
+      for (let x = step / 2; x < W; x += step) {
+        for (let y = step / 2; y < H; y += step) {
+          const a = 0.24 * Math.max(0, 1 - Math.hypot(x - cx, y - cy) / (reach * 0.85));
+          if (a < 0.015) { continue; }
+          g.fillStyle = "rgba(255,255,255," + a.toFixed(3) + ")";
+          g.fillRect(x, y, 1.25, 1.25);
+        }
+      }
+    }
+
+    function send(from, to, kind, t) {
+      packets.push({ from: from, to: to, kind: kind, t: t || 0 });
+    }
+
+    /* Start with traffic already moving, so the first frame looks alive */
+    function seed() {
+      packets.length = 0;
+      links.forEach(function (link, i) {
+        if (link[2] === "sat" && !wide) { return; }
+      send(link[0], link[1], link[2], (i * 0.37) % 1);
+      });
+    }
+
+    function arrive(p) {
+      const node = nodes[p.to];
+      node.flash = 1;
+      if (wide && p.to === "m365" && Math.random() < 0.6) {
+        send("m365", pick(["exchange", "sharepoint", "teams"]), "sat");
+      }
+      if (wide && p.to === "azure" && Math.random() < 0.4) { send("azure", "vdi", "sat"); }
+      if (p.to !== "core") { return; }
+      /* Some sign-ins are refused at the core: the ring pulses out */
+      if (p.from !== "onprem" && Math.random() < 0.16) {
+        pulses.push({ node: node, life: 1 });
+        return;
+      }
+      send("core", p.from === "onprem" ? pick(["m365", "azure"]) : pick(["m365", "azure", "aws"]), "access");
+    }
+
+    function update(dt) {
+      untilAccess -= dt; untilLog -= dt;
+      if (untilAccess <= 0) {
+        untilAccess = 0.28 + Math.random() * 0.32;
+        send(pick(["users", "users", "endpoints", "onprem"]), "core", "access");
+      }
+      if (untilLog <= 0) {
+        untilLog = 0.45 + Math.random() * 0.5;
+        send(pick(["m365", "azure", "aws", "defender"]), "sentinel", "log");
+      }
+      if (Math.random() < dt * 0.5) { send("defender", "endpoints", "guard"); }
+
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i], a = nodes[p.from], b = nodes[p.to];
+        p.t += SPEED[p.kind] * dt / (Math.hypot(b.x - a.x, b.y - a.y) || 1);
+        if (p.t >= 1) { packets.splice(i, 1); arrive(p); }
+      }
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        pulses[i].life -= dt * 1.1;
+        if (pulses[i].life <= 0) { pulses.splice(i, 1); }
+      }
+      Object.keys(nodes).forEach(function (key) {
+        nodes[key].flash = Math.max(0, nodes[key].flash - dt * 2.5);
+      });
+      spinAngle += dt * 0.35;
+      /* ease toward the pointer rather than jumping to it */
+      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4);
+      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4);
+    }
+
+    function drawCore(n) {
+      const x = n.x, y = n.y, R = coreR;
+
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, R * 2.6);
+      glow.addColorStop(0, "rgba(255,0,0," + (0.26 + n.flash * 0.14).toFixed(3) + ")");
+      glow.addColorStop(1, "rgba(255,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(x, y, R * 2.6, 0, TAU); ctx.fill();
+
+      ctx.save();
+      ctx.translate(x, y);
+      /* radar sweep */
+      if (ctx.createConicGradient) {
+        ctx.rotate(spinAngle * 1.8);
+        const sweep = ctx.createConicGradient(0, 0, 0);
+        sweep.addColorStop(0, "rgba(255,0,0,0.30)");
+        sweep.addColorStop(0.16, "rgba(255,0,0,0)");
+        sweep.addColorStop(1, "rgba(255,0,0,0)");
+        ctx.fillStyle = sweep;
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.45, 0, TAU); ctx.fill();
+        ctx.rotate(-spinAngle * 1.8);
+      }
+      /* slow dashed perimeter */
+      ctx.rotate(spinAngle);
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = "rgba(255,0,0,0.8)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.45, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      /* hexagon */
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 6 + i * Math.PI / 3;
+        const px = x + Math.cos(a) * R, py = y + Math.sin(a) * R;
+        if (i === 0) { ctx.moveTo(px, py); } else { ctx.lineTo(px, py); }
+      }
+      ctx.closePath();
+      ctx.fillStyle = "#000";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      /* padlock */
+      const s = R / 30;
+      ctx.strokeStyle = "#ff0000";
+      ctx.lineWidth = 1.75;
+      ctx.beginPath(); ctx.arc(x, y - 3 * s, 6 * s, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = "#ff0000";
+      ctx.fillRect(x - 9 * s, y - 3 * s, 18 * s, 13 * s);
+      ctx.fillStyle = "#000";
+      ctx.fillRect(x - 1 * s, y + 1 * s, 2 * s, 5 * s);
+    }
+
+    function label(n, offset) {
+      const size = n.sat ? 11 : (wide ? 12 : 11);
+      ctx.font = (n.sat ? "500 " : "600 ") + size + "px Montserrat, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const half = ctx.measureText(n.label).width / 2;
+      const lx = Math.min(W - half - 4, Math.max(half + 4, n.x));
+      const ly = n.y + offset;
+      /* a black backing so links never run through the words */
+      ctx.fillStyle = "rgba(0,0,0,0.78)";
+      ctx.fillRect(lx - half - 5, ly - 3, half * 2 + 10, size + 6);
+      if (n.sat) {
+        ctx.fillStyle = n.flash > 0.05 ? "rgba(255,255,255,0.9)" : "rgba(150,150,150,0.9)";
+      } else {
+        ctx.fillStyle = n.flash > 0.05 ? "rgba(255,255,255,0.95)" : "rgba(179,179,179,0.95)";
+      }
+      ctx.fillText(n.label, lx, ly);
+    }
+
+    function draw() {
+      if (!W || !H) { return; }
+      Object.keys(nodes).forEach(function (key) {
+        const n = nodes[key];
+        n.x = n.bx + pointer.x * 12 * n.d;
+        n.y = n.by + pointer.y * 9 * n.d;
+      });
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (grid) { ctx.drawImage(grid, 0, 0, W, H); }
+
+      /* links */
+      ctx.lineWidth = 1;
+      links.forEach(function (link) {
+        if (link[2] === "sat" && !wide) { return; }
+        const a = nodes[link[0]], b = nodes[link[1]];
+        ctx.setLineDash(link[2] === "log" ? [3, 5] : []);
+        ctx.strokeStyle = link[2] === "log" ? "rgba(255,255,255,0.14)"
+                        : link[2] === "sat" ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.24)";
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      /* packets: a dot with a fading tail */
+      packets.forEach(function (p) {
+        const a = nodes[p.from], b = nodes[p.to];
+        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const x = a.x + dx * p.t, y = a.y + dy * p.t;
+        const tail = Math.min(p.kind === "access" ? 22 : 10, len * p.t);
+        const rgb = COLOUR[p.kind];
+        const trail = ctx.createLinearGradient(x - ux * tail, y - uy * tail, x, y);
+        trail.addColorStop(0, "rgba(" + rgb + ",0)");
+        trail.addColorStop(1, "rgba(" + rgb + ",0.9)");
+        ctx.strokeStyle = trail;
+        ctx.lineWidth = p.kind === "access" ? 2 : 1.25;
+        ctx.beginPath(); ctx.moveTo(x - ux * tail, y - uy * tail); ctx.lineTo(x, y); ctx.stroke();
+        ctx.fillStyle = "rgb(" + rgb + ")";
+        ctx.beginPath(); ctx.arc(x, y, p.kind === "access" ? 2.4 : 1.6, 0, TAU); ctx.fill();
+      });
+
+      /* refused sign-ins: a white ring expanding off the core */
+      pulses.forEach(function (pulse) {
+        const r = coreR * (1.2 + (1 - pulse.life) * 1.6);
+        ctx.strokeStyle = "rgba(255,255,255," + (pulse.life * 0.6).toFixed(3) + ")";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.arc(pulse.node.x, pulse.node.y, r, 0, TAU); ctx.stroke();
+      });
+
+      /* nodes */
+      Object.keys(nodes).forEach(function (key) {
+        const n = nodes[key];
+        if (key === "core" || (n.sat && !wide)) { return; }
+        const size = n.sat ? 6 : 10;
+        if (n.flash > 0.05) {
+          ctx.fillStyle = "rgba(255,0,0," + (n.flash * 0.35).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(n.x, n.y, 12, 0, TAU); ctx.fill();
+        }
+        ctx.fillStyle = "#000";
+        ctx.fillRect(n.x - size / 2, n.y - size / 2, size, size);
+        ctx.strokeStyle = n.flash > 0.05 ? "rgba(255,255,255,0.95)" : "rgba(160,160,160,0.9)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(n.x - size / 2 + 0.5, n.y - size / 2 + 0.5, size - 1, size - 1);
+        label(n, n.sat ? 9 : 12);
+      });
+
+      drawCore(nodes.core);
+      label(nodes.core, coreR * 1.45 + 10);
+    }
+
+    /* ---- the animation loop, and when it runs ---- */
+    let running = false, onScreen = true, last = 0, frameId = 0;
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      update(dt);
+      draw();
+      frameId = window.requestAnimationFrame(frame);
+    }
+    function play() {
+      if (running || motion.matches || !onScreen || document.hidden) { return; }
+      running = true;
+      last = performance.now();
+      frameId = window.requestAnimationFrame(frame);
+    }
+    function pause() {
+      running = false;
+      window.cancelAnimationFrame(frameId);
+    }
+
+    hero.addEventListener("pointermove", function (event) {
+      const box = hero.getBoundingClientRect();
+      pointer.tx = ((event.clientX - box.left) / box.width - 0.5) * 2;
+      pointer.ty = ((event.clientY - box.top) / box.height - 0.5) * 2;
+    });
+    hero.addEventListener("pointerleave", function () { pointer.tx = 0; pointer.ty = 0; });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) { play(); } else { pause(); }
+      }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { pause(); } else { play(); }
+    });
+    motion.addEventListener("change", function () {
+      if (motion.matches) { pause(); seed(); draw(); } else { play(); }
+    });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () { layout(); if (!running) { draw(); } }).observe(hero);
+    }
+    /* Labels use the brand font: redraw once it has loaded */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (!running) { draw(); } });
+    }
+
+    layout();
+    seed();
+    draw();
+    play();
+  }
+
   /* Why textContent and not innerHTML:
      innerHTML tells the browser "parse this as HTML and run it."
      textContent tells it "this is literal text."

@@ -115,6 +115,14 @@ components:
 > text links with an arrow; the nav link for the section in view gets a red underline
 > (`aria-current="location"`). Body text 17px. Where the sections below describe topology
 > furniture, `style.css` is the source of truth.
+>
+> **Hero (2026-12-13): live network map.** A `<canvas>` (`script.js` §5) draws users, endpoints and
+> on-prem AD routed through a conditional-access + MFA core to Microsoft 365, Azure and AWS, with
+> Defender and Sentinel collecting logs; satellites (Exchange Online, SharePoint, Teams, Azure VDI)
+> on wide screens. Red packets = access, a white ring = a refused sign-in, grey dashed = logs.
+> ≥1100px: full-bleed behind the text, nodes placed right of `.hero__text`; below: a 300px banner
+> above the name, max 640px wide. Still frame under reduced motion; paused off screen or in a
+> hidden tab. Decorative (`aria-hidden`). The headshot moved to the About rail.
 
 # Design System: Dominique Gowens — Portfolio (9Dime Cyber)
 
