@@ -35,29 +35,22 @@
       </button>
 
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="index.html#about"><span class="nav__id" aria-hidden="true">01</span>About</a></li>
+        <li><a href="index.html#about">About</a></li>
         <!-- aria-current tells screen readers this is the page you're on -->
-        <li><a href="projects.html" aria-current="page"><span class="nav__id" aria-hidden="true">02</span>Projects</a></li>
-        <li><a href="index.html#experience"><span class="nav__id" aria-hidden="true">03</span>Experience</a></li>
-        <li><a href="index.html#skills"><span class="nav__id" aria-hidden="true">04</span>Skills</a></li>
-        <li><a href="index.html#certifications"><span class="nav__id" aria-hidden="true">05</span>Certifications</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#certifications">Certifications</a></li>
         <li><a href="index.html#contact" class="nav__cta">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <!-- One zone on the same trust boundary as the home page -->
-    <div class="topology container">
-     <section class="zone is-active" aria-labelledby="projects-title">
-      <div class="row zone__head">
-        <p class="zone__id" aria-hidden="true">02</p>
-        <span class="zone__node" aria-hidden="true"></span>
-        <h1 class="zone__title" id="projects-title">Projects</h1>
-      </div>
-      <div class="row">
-        <div class="row__rail"></div>
-        <div class="row__body">
+    <div class="container">
+     <section class="page" aria-labelledby="projects-title">
+      <h1 class="page__title" id="projects-title">Projects</h1>
+      <div class="page__body">
         <p class="page-intro">
           Things I've built end to end &mdash; scoped, secured, deployed and maintained.
           Written up as case studies rather than screenshots, because the decisions and the
@@ -467,10 +460,9 @@
           <a href="index.html#contact">Get in touch</a> if you'd like to talk about any of it.
         </p>
 
-        </div><!-- /.row__body -->
-      </div><!-- /.row -->
+      </div><!-- /.page__body -->
      </section>
-    </div><!-- /.topology -->
+    </div><!-- /.container -->
   </main>
 
   <footer class="site-footer">

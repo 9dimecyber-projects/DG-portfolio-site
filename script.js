@@ -41,56 +41,34 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ---------- 2. ZONE TRACKING (the signature interaction) ----------
-     The zone being read fills its node on the trust boundary red, and its
-     nav link is marked aria-current="location" so screen readers hear the
-     same thing sighted visitors see. Hovering or focusing a nav link
-     outlines its zone's node first: the route lights before you take it.
+  /* ---------- 2. ACTIVE SECTION IN THE NAV ----------
+     The nav link for the section being read gets aria-current="location":
+     screen readers announce it, and the CSS underlines it in red, so both
+     audiences get the same "you are here".
 
-     IntersectionObserver asks the browser to report when a zone crosses a
-     band in the middle of the viewport. It's far cheaper than listening to
-     every scroll event. */
-  const zones = document.querySelectorAll(".zone[id]");
-  const navLinks = document.querySelectorAll(".nav__menu a");
+     IntersectionObserver asks the browser to report when a section crosses
+     a thin band near the top of the viewport. It's far cheaper than
+     listening to every scroll event. */
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll(".nav__menu a[href^='#']");
 
-  function zoneIdFor(link) {
-    const href = link.getAttribute("href") || "";
-    if (link.dataset.zone) { return link.dataset.zone; }
-    return href.charAt(0) === "#" ? href.slice(1) : null;
-  }
-
-  if (zones.length && "IntersectionObserver" in window) {
+  if (sections.length && navLinks.length && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) { return; }
-        const id = entry.target.id;
-        zones.forEach(function (zone) {
-          zone.classList.toggle("is-active", zone === entry.target);
-        });
+        const target = "#" + entry.target.id;
         navLinks.forEach(function (link) {
-          if (zoneIdFor(link) === id) {
+          if (link.getAttribute("href") === target) {
             link.setAttribute("aria-current", "location");
-          } else if (link.getAttribute("aria-current") === "location") {
+          } else {
             link.removeAttribute("aria-current");
           }
         });
       });
     }, { rootMargin: "-35% 0px -60% 0px" });
 
-    zones.forEach(function (zone) { observer.observe(zone); });
+    sections.forEach(function (section) { observer.observe(section); });
   }
-
-  navLinks.forEach(function (link) {
-    const id = zoneIdFor(link);
-    const zone = id ? document.getElementById(id) : null;
-    if (!zone) { return; }
-    const on  = function () { zone.classList.add("is-previewed"); };
-    const off = function () { zone.classList.remove("is-previewed"); };
-    link.addEventListener("mouseenter", on);
-    link.addEventListener("mouseleave", off);
-    link.addEventListener("focus", on);
-    link.addEventListener("blur", off);
-  });
 
   /* ---------- 3. FOOTER YEAR ----------
      Set from the clock so the copyright never goes stale. */

@@ -56,8 +56,8 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- ============ NAV ============
-       The menu doubles as the zone index: each number matches the zone
-       label beside that section, so the nav and the page cross-reference. -->
+       Plain labels. script.js marks the link for the section being read
+       with aria-current, which the CSS underlines in red. -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <!--
@@ -76,11 +76,11 @@
       </button>
 
       <ul class="nav__menu" id="nav-menu">
-        <li><a href="#about"><span class="nav__id" aria-hidden="true">01</span>About</a></li>
-        <li><a href="projects.html" data-zone="projects"><span class="nav__id" aria-hidden="true">02</span>Projects</a></li>
-        <li><a href="#experience"><span class="nav__id" aria-hidden="true">03</span>Experience</a></li>
-        <li><a href="#skills"><span class="nav__id" aria-hidden="true">04</span>Skills</a></li>
-        <li><a href="#certifications"><span class="nav__id" aria-hidden="true">05</span>Certifications</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact" class="nav__cta">Contact</a></li>
       </ul>
     </nav>
@@ -89,72 +89,59 @@
   <main id="main">
 
     <!--
-      ============ THE TOPOLOGY ============
-      The whole page is one diagram. The dashed red line drawn by
-      .topology::before is the trust boundary: metadata sits in the rail on
-      its left, content on its right. Every zone attaches to the boundary
-      with a node, and script.js fills the node of the zone being read.
-      The hero is zone 00 — the core node the boundary starts from.
+      ============ LAYOUT ============
+      Each section is a plain block with a hairline above it. Inside, a
+      .row is two columns on desktop: a narrow RAIL on the left for dates,
+      statuses and labels, and the BODY on the right. On a phone the rail
+      folds into a meta line under each heading.
     -->
-    <div class="topology container">
+    <div class="container">
 
-      <!-- ============ 00 CORE (hero) ============ -->
-      <section class="zone zone--core" id="top" aria-labelledby="top-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">00</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h1 class="zone__title hero__title" id="top-title">Dominique Gowens</h1>
-        </div>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="top" aria-labelledby="top-title">
+        <div class="hero__grid">
+          <div class="hero__text">
+            <h1 class="hero__title" id="top-title">Dominique Gowens</h1>
+            <p class="hero__subtitle">Security &amp; Cloud Engineer</p>
+            <p class="hero__meta">Charlotte, NC &middot; Remote</p>
 
-        <div class="row">
-          <div class="row__rail"></div>
-          <div class="row__body hero__body">
-            <div class="hero__text">
-              <p class="hero__subtitle">Security &amp; Cloud Engineer</p>
+            <p class="hero__lede">
+              Thirteen years building and securing enterprise environments. Currently leading
+              security engineering at the National Institute of Building Sciences &mdash;
+              vulnerability management, incident response, and cloud security architecture
+              across hybrid AWS, Microsoft&nbsp;365 and on&#8209;premises estates.
+            </p>
 
-              <p class="hero__lede">
-                Thirteen years building and securing enterprise environments. Currently leading
-                security engineering at the National Institute of Building Sciences &mdash;
-                vulnerability management, incident response, and cloud security architecture
-                across hybrid AWS, Microsoft&nbsp;365 and on&#8209;premises estates.
-              </p>
-
-              <div class="hero__actions">
-                <a class="btn btn--primary" href="#contact">Get in touch</a>
-                <!-- Generated from resume.html by ./build-resume.sh -->
-                <a class="btn btn--ghost" href="assets/resume.pdf" download>Download resume</a>
-              </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">Get in touch</a>
+              <!-- Generated from resume.html by ./build-resume.sh -->
+              <a class="btn btn--ghost" href="assets/resume.pdf" download>Download resume</a>
             </div>
-
-            <!--
-              width/height reserve the correct space before the image downloads,
-              so the page doesn't jump as it loads.
-              Metadata was stripped from this JPEG before committing.
-            -->
-            <figure class="hero__photo">
-              <img src="assets/dominique.jpg" alt="Dominique Gowens"
-                   width="600" height="900"
-                   fetchpriority="high" decoding="async">
-              <figcaption>Charlotte, NC &middot; Remote</figcaption>
-            </figure>
-
-            <!-- The estate at a glance: three nodes on a link wired into the boundary -->
-            <ul class="topo" aria-label="At a glance">
-              <li class="topo__node"><span class="topo__mark" aria-hidden="true"></span><span><strong>13</strong> years in IT</span></li>
-              <li class="topo__node"><span class="topo__mark" aria-hidden="true"></span><span><strong>10,000+</strong> users migrated to M365</span></li>
-              <li class="topo__node"><span class="topo__mark" aria-hidden="true"></span><span><strong>Hybrid</strong> AWS &middot; M365 &middot; on&#8209;prem</span></li>
-            </ul>
           </div>
+
+          <!--
+            width/height reserve the correct space before the image downloads,
+            so the page doesn't jump as it loads.
+            Metadata was stripped from this JPEG before committing.
+          -->
+          <figure class="hero__photo">
+            <img src="assets/dominique.jpg" alt="Dominique Gowens"
+                 width="600" height="900"
+                 fetchpriority="high" decoding="async">
+          </figure>
         </div>
+
+        <!-- Proof row: the three facts a recruiter should leave with -->
+        <ul class="proof" aria-label="At a glance">
+          <li><strong>13</strong><span>years in IT</span></li>
+          <li><strong>10,000+</strong><span>users migrated to Microsoft&nbsp;365</span></li>
+          <li><strong>Hybrid</strong><span>AWS &middot; M365 &middot; on&#8209;prem</span></li>
+        </ul>
       </section>
 
-      <!-- ============ 01 ABOUT ============ -->
-      <section class="zone" id="about" aria-labelledby="about-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">01</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h2 class="zone__title" id="about-title">About</h2>
-        </div>
+      <!-- ============ ABOUT ============ -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <h2 class="section__title" id="about-title">About</h2>
         <div class="row">
           <div class="row__rail"></div>
           <div class="row__body prose">
@@ -180,13 +167,9 @@
         </div>
       </section>
 
-      <!-- ============ 02 PROJECTS (teaser) ============ -->
-      <section class="zone" id="projects" aria-labelledby="projects-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">02</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h2 class="zone__title" id="projects-title">Projects</h2>
-        </div>
+      <!-- ============ PROJECTS (teaser) ============ -->
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 class="section__title" id="projects-title">Projects</h2>
 
         <article class="row project-row">
           <div class="row__rail">
@@ -200,10 +183,10 @@
               dependencies, hardened against the OWASP Top 10, and scoring 100 across every
               Lighthouse category.
             </p>
-            <div class="row__links">
-              <a class="btn btn--ghost" href="projects.html">Read the case study</a>
-              <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/DG-portfolio-site" rel="noopener" target="_blank">Source</a>
-            </div>
+            <p class="row__links">
+              <a class="link" href="projects.html">Read the case study</a>
+              <a class="link" href="https://github.com/9dimecyber-projects/DG-portfolio-site" rel="noopener" target="_blank">Source</a>
+            </p>
           </div>
         </article>
 
@@ -219,34 +202,32 @@
               operating specification it's held to, and an audit trail of every change since
               day one. Published as a starter template so anyone can build their own.
             </p>
-            <div class="row__links">
-              <a class="btn btn--ghost" href="projects.html#vault">Read the case study</a>
-              <a class="btn btn--ghost" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">Starter kit</a>
-            </div>
+            <p class="row__links">
+              <a class="link" href="projects.html#vault">Read the case study</a>
+              <a class="link" href="https://github.com/9dimecyber-projects/second-brain-starter" rel="noopener" target="_blank">Starter kit</a>
+            </p>
           </div>
         </article>
       </section>
 
-      <!-- ============ 03 EXPERIENCE ============
-           Dates live in the rail, so the timeline reads down the left edge. -->
-      <section class="zone" id="experience" aria-labelledby="experience-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">03</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h2 class="zone__title" id="experience-title">Experience</h2>
-        </div>
+      <!-- ============ EXPERIENCE ============
+           Dates live in the rail. Each role opens with one lead line: the
+           headline outcome, promoted from that role's own bullets (no new
+           claims), so a skim of the leads tells the whole story. -->
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <h2 class="section__title" id="experience-title">Experience</h2>
 
         <ol class="rows">
           <li class="row">
             <div class="row__rail">
               <p class="rail__dates">Sep 2025 &ndash; Present</p>
-              <p class="tag tag--current">Current</p>
+              <p class="tag">Current</p>
             </div>
             <div class="row__body">
               <h3 class="row__title">Security Engineer <span class="row__qualifier">(Lead)</span></h3>
               <p class="row__org">National Institute of Building Sciences &middot; Remote</p>
+              <p class="row__lead">Enterprise security across a hybrid estate &mdash; AWS, Microsoft&nbsp;365, on&#8209;premises and endpoints.</p>
               <ul class="points">
-                <li>Enterprise security across a hybrid estate &mdash; AWS, Microsoft&nbsp;365, on&#8209;premises and endpoints.</li>
                 <li>Vulnerability management and remediation across cloud, on&#8209;prem and endpoint.</li>
                 <li>Incident response and disaster recovery &mdash; plans, runbooks and live drills.</li>
                 <li>Cloud security architecture in Entra&nbsp;ID, Exchange Online, SharePoint and Teams: DLP, conditional access, MFA and policy enforcement.</li>
@@ -263,10 +244,10 @@
             <div class="row__body">
               <h3 class="row__title">Cloud Engineer</h3>
               <p class="row__org">Michael Baker International &middot; Remote</p>
+              <p class="row__lead">Led on&#8209;premises to Azure and Microsoft&nbsp;365 migrations.</p>
               <ul class="points">
                 <li>Azure cloud solutions including virtual desktop infrastructure.</li>
                 <li>Microsoft&nbsp;365 administration &mdash; Exchange Online, SharePoint, Teams.</li>
-                <li>Led on&#8209;premises to Azure and Microsoft&nbsp;365 migrations.</li>
                 <li>Backup and recovery; PowerShell and VBScript automation; performance and security optimisation.</li>
               </ul>
             </div>
@@ -280,8 +261,8 @@
             <div class="row__body">
               <h3 class="row__title">Systems Engineer &rarr; Systems Administrator &rarr; Systems Analyst</h3>
               <p class="row__org">Hendrick Automotive Group &middot; Charlotte, NC</p>
+              <p class="row__lead">Led the migration of <strong>10,000+ employees</strong> to Microsoft&nbsp;365 &mdash; Exchange Online, Teams, SharePoint and OneDrive.</p>
               <ul class="points">
-                <li>Led the migration of <strong>10,000+ employees</strong> to Microsoft&nbsp;365 &mdash; Exchange Online, Teams, SharePoint and OneDrive.</li>
                 <li>Ran on&#8209;premises Exchange, Active Directory, DNS and DHCP at the same scale.</li>
                 <li>Security and compliance policy; backup and disaster recovery; system audits.</li>
                 <li>PowerShell automation; managed the Slack workspace with Okta and Webex integration.</li>
@@ -297,8 +278,8 @@
             <div class="row__body">
               <h3 class="row__title">Research &amp; Development / Technical Support</h3>
               <p class="row__org">Vital Media &middot; Charlotte, NC</p>
+              <p class="row__lead">Data centre operations and remote&#8209;hands support for Peak&nbsp;10 customers.</p>
               <ul class="points">
-                <li>Data centre operations and remote&#8209;hands support for Peak&nbsp;10 customers.</li>
                 <li>Break&#8209;fix on Windows servers and network hardware; backup generator upkeep.</li>
               </ul>
             </div>
@@ -306,17 +287,14 @@
         </ol>
       </section>
 
-      <!-- ============ 04 SKILLS ============ -->
-      <section class="zone" id="skills" aria-labelledby="skills-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">04</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h2 class="zone__title" id="skills-title">Skills</h2>
-        </div>
+      <!-- ============ SKILLS ============
+           Plain lists, not boxed tags: easier to scan, less visual noise. -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <h2 class="section__title" id="skills-title">Skills</h2>
 
         <div class="row">
           <h3 class="row__rail rail__label">Security</h3>
-          <ul class="row__body tags">
+          <ul class="row__body skills">
             <li>Vulnerability management</li>
             <li>Incident response &amp; DR</li>
             <li>Microsoft Sentinel (SIEM)</li>
@@ -331,7 +309,7 @@
 
         <div class="row">
           <h3 class="row__rail rail__label">Cloud &amp; identity</h3>
-          <ul class="row__body tags">
+          <ul class="row__body skills">
             <li>Microsoft Azure</li>
             <li>Microsoft 365</li>
             <li>Entra ID</li>
@@ -345,7 +323,7 @@
 
         <div class="row">
           <h3 class="row__rail rail__label">Automation &amp; platform</h3>
-          <ul class="row__body tags">
+          <ul class="row__body skills">
             <li>PowerShell</li>
             <li>VBScript</li>
             <li>Active Directory</li>
@@ -356,15 +334,11 @@
         </div>
       </section>
 
-      <!-- ============ 05 CERTIFICATIONS ============
+      <!-- ============ CERTIFICATIONS ============
            Status is a mark plus a word, never colour alone:
            a check = earned, a dashed ring = in progress. -->
-      <section class="zone" id="certifications" aria-labelledby="certifications-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">05</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h2 class="zone__title" id="certifications-title">Certifications &amp; education</h2>
-        </div>
+      <section class="section" id="certifications" aria-labelledby="certifications-title">
+        <h2 class="section__title" id="certifications-title">Certifications &amp; education</h2>
 
         <ul class="rows">
           <li class="row">
@@ -411,16 +385,12 @@
         </div>
       </section>
 
-      <!-- ============ CONTACT — the ingress point ============ -->
-      <section class="zone zone--contact" id="contact" aria-labelledby="contact-title">
-        <div class="row zone__head">
-          <p class="zone__id" aria-hidden="true">06</p>
-          <span class="zone__node" aria-hidden="true"></span>
-          <h2 class="zone__title" id="contact-title">Get in touch</h2>
-        </div>
+      <!-- ============ CONTACT ============ -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 class="section__title" id="contact-title">Get in touch</h2>
         <div class="row">
           <div class="row__rail"></div>
-          <div class="row__body contact ingress">
+          <div class="row__body contact">
             <p class="contact__lede">
               Open to conversations about security engineering, cloud architecture, and
               interesting problems. I read everything that comes through here.
@@ -472,7 +442,7 @@
         </div>
       </section>
 
-    </div><!-- /.topology -->
+    </div><!-- /.container -->
   </main>
 
   <!-- ============ FOOTER ============ -->

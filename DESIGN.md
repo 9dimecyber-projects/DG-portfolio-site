@@ -1,13 +1,13 @@
 ---
 name: Dominique Gowens — Portfolio (9Dime Cyber)
-description: A senior security and cloud engineer's portfolio, drawn as his own network diagram.
+description: A senior security and cloud engineer's portfolio, set as a quiet two-column résumé (v9; v8 drew it as a network diagram).
 colors:
   carbon: "#000000"
-  steel: "#1a1a1a"
-  slate: "#333333"
-  ink: "#f2f2f2"
+  steel: "#121212"
+  slate: "#2e2e2e"
+  ink: "#ededed"
   heading: "#ffffff"
-  muted: "#a8a8a8"
+  muted: "#b3b3b3"
   line-ui: "#6b6b6b"
   accent: "#ff0000"
   accent-hover: "#ff4d4d"
@@ -15,15 +15,15 @@ colors:
 typography:
   display:
     fontFamily: "Chakra Petch, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.75rem, 11vw, 5.5rem)"
+    fontSize: "clamp(2.5rem, 8vw, 4.25rem)"
     fontWeight: 600
-    lineHeight: 0.98
+    lineHeight: 1.02
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Chakra Petch, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.75rem, 5vw, 2.5rem)"
+    fontSize: "clamp(1.75rem, 4vw, 2.25rem)"
     fontWeight: 600
-    lineHeight: 1.1
+    lineHeight: 1.15
     letterSpacing: "-0.005em"
   title:
     fontFamily: "Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
@@ -32,7 +32,7 @@ typography:
     lineHeight: 1.35
   body:
     fontFamily: "Montserrat, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.7
   label:
@@ -104,6 +104,17 @@ components:
   nav-link-active:
     textColor: "{colors.heading}"
 ---
+
+> **v9 "Refined" (2026-12-12) supersedes the topology parts of this file.** Removed: the dashed
+> red trust boundary, zone numbers 00–06, zone nodes, nav numbers, the "ingress" framing and the
+> topology proof-row link. Kept: palette, both typefaces, chamfered corners, the rail | body row
+> grid (rail now left-aligned, 11rem, 3rem gutter), status = mark + word, red = active only.
+> New: sections ruled by a hairline with a full-width Chakra Petch heading; a 3-up proof row under
+> the hero; one `.row__lead` line per role (promoted from that role's own bullets, no new claims)
+> above muted detail bullets; skills as a plain dot-separated list; secondary actions as `.link`
+> text links with an arrow; the nav link for the section in view gets a red underline
+> (`aria-current="location"`). Body text 17px. Where the sections below describe topology
+> furniture, `style.css` is the source of truth.
 
 # Design System: Dominique Gowens — Portfolio (9Dime Cyber)
 

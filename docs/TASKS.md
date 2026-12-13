@@ -19,11 +19,12 @@ Playbook retrofit (vault: `Playbook Retrofit Report`).
   Options: Dom clicks it, or a one-day fine-grained token (this repo, Administration: write).
 
 ## Phase B · Ship v8
-- [ ] **B1 · Dom reviews v8** through `./dev.sh` on desktop and phone (branch `v8-redesign`,
-  or this branch, which includes it). Includes the open design decision: the always-on red boundary.
+- [ ] **B1 · Dom reviews v9** (branch `v9-refine`, which supersedes v8) through `./dev.sh` on desktop
+  and phone. Includes approving the Experience lead lines (each promoted from that role's own
+  bullets, no new wording). The v8 red-boundary decision is moot: v9 removed it.
 - [ ] **B2 · Re-run the live gate on v8 locally:** Lighthouse ×4 (target 100), contrast spot
   checks. Check: scores recorded in the vault Overview.
-- [ ] **B3 · Merge and deploy.** Merge `playbook-retrofit` (contains v8) into `main`; resolve
+- [ ] **B3 · Merge and deploy.** Merge `v9-refine` (contains v8 + retrofit + v9) into `main`; resolve
   the expected `.vercelignore` conflict by taking this branch's version (it's a superset).
   Dom deploys. Check: `./check-live.sh` all green; securityheaders.com A; SSL Labs A.
 
